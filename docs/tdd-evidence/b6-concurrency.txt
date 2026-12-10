@@ -1,0 +1,13 @@
+
+> event-ticket-booking-system@0.1.0 test
+> vitest run apps/api/tests/integration/concurrency.test.ts
+
+
+ RUN  v5.1.2 C:/Users/Akash/Documents/Codex/2026-12-10/he/outputs/event-ticket-booking-system
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  00:58:03
+   Duration  9.32s (tests 70%, import 21%, transform 8%)
+
