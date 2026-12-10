@@ -8,6 +8,7 @@ import { userRepository } from './auth/repository.js';
 import type { AppConfig } from './shared/config.js';
 import { eventService } from './events/service.js';
 import { eventRoutes } from './events/routes.js';
+import { eventQueries } from './events/queries.js';
 import { AppError, errorHandler } from './shared/errors.js';
 
 export interface AppDependencies {
@@ -50,7 +51,7 @@ export function createApp({ db, config, clock = () => new Date() }: AppDependenc
   app.put('/api/events/:id', auth.requireAdmin);
   app.delete('/api/events/:id', auth.requireAdmin);
   app.post('/api/events/:id/add-seats', auth.requireAdmin);
-  app.use('/api/events', eventRoutes(eventService(db, clock)));
+  app.use('/api/events', eventRoutes(eventService(db, clock), eventQueries(db, clock)));
   app.use(() => {
     throw new AppError(404, 'NOT_FOUND', 'Resource not found.');
   });

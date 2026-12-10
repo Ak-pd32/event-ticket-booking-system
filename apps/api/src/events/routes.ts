@@ -2,9 +2,17 @@ import { Router } from 'express';
 import { idSchema, parse } from '../shared/validation.js';
 import { addSeatsBody, eventMetadata, newEvent } from './schema.js';
 import type { eventService } from './service.js';
+import { searchSchema, type eventQueries } from './queries.js';
 
-export function eventRoutes(service: ReturnType<typeof eventService>) {
+export function eventRoutes(
+  service: ReturnType<typeof eventService>,
+  queries: ReturnType<typeof eventQueries>,
+) {
   const router = Router();
+  router.get('/', async (_req, res) => res.json({ data: await queries.list() }));
+  router.get('/search', async (req, res) => {
+    res.json({ data: await queries.list(parse(searchSchema, req.query)) });
+  });
   router.post('/', async (req, res) => {
     res.status(201).json({ data: await service.create(parse(newEvent, req.body)) });
   });
