@@ -48,6 +48,8 @@ export function authService(
           issuer,
           audience,
           algorithms: ['HS256'],
+          requiredClaims: ['sub', 'iat', 'exp'],
+          maxTokenAge: SESSION_SECONDS,
           currentDate: clock(),
         });
         subject = idSchema.parse(payload.sub);

@@ -96,6 +96,7 @@ describe('B1 authentication', () => {
       .setSubject(user.id)
       .setIssuer('event-booking-api')
       .setAudience('event-booking-web')
+      .setIssuedAt(Math.floor(NOW.getTime() / 1000) - 60)
       .setExpirationTime(Math.floor(NOW.getTime() / 1000) - 1)
       .sign(new TextEncoder().encode(JWT_SECRET));
     const response = await request(context.app)

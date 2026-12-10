@@ -1,21 +1,17 @@
 import { Router, type CookieOptions, type RequestHandler } from 'express';
 import { rateLimit } from 'express-rate-limit';
-import { z } from 'zod';
 import type { AppConfig } from '../shared/config.js';
 import { AppError } from '../shared/errors.js';
 import { parse } from '../shared/validation.js';
 import type { User } from './repository.js';
 import { SESSION_SECONDS, type authService } from './service.js';
+import { registrationSchema, loginSchema } from './schema.js';
 
 declare module 'express-serve-static-core' {
   interface Locals {
     user: User;
   }
 }
-
-const email = z.string().trim().toLowerCase().email().max(254);
-const registration = z.object({ email, password: z.string().min(15).max(128) }).strict();
-const credentials = z.object({ email, password: z.string().min(1).max(128) }).strict();
 
 export function authRoutes(service: ReturnType<typeof authService>, config: AppConfig) {
   const router = Router();
@@ -48,11 +44,11 @@ export function authRoutes(service: ReturnType<typeof authService>, config: AppC
       }),
   });
   router.post('/register', limiter, async (req, res) => {
-    const body = parse(registration, req.body);
+    const body = parse(registrationSchema, req.body);
     res.status(201).json({ data: await service.register(body.email, body.password) });
   });
   router.post('/login', limiter, async (req, res) => {
-    const body = parse(credentials, req.body);
+    const body = parse(loginSchema, req.body);
     const result = await service.login(body.email, body.password);
     res.cookie('event_session', result.token, { ...cookieOptions, maxAge: SESSION_SECONDS * 1000 });
     res.json({ data: result.user });
