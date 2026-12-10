@@ -49,11 +49,10 @@ export function createApp({ db, config, clock = () => new Date() }: AppDependenc
   app.use('/api/auth', auth.router);
   app.use('/api/events', auth.requireUser);
   app.use('/api/bookings', auth.requireUser);
-  app.post('/api/events', auth.requireAdmin);
-  app.put('/api/events/:id', auth.requireAdmin);
-  app.delete('/api/events/:id', auth.requireAdmin);
-  app.post('/api/events/:id/add-seats', auth.requireAdmin);
-  app.use('/api/events', eventRoutes(eventService(db, clock), eventQueries(db, clock)));
+  app.use(
+    '/api/events',
+    eventRoutes(eventService(db, clock), eventQueries(db, clock), auth.requireAdmin),
+  );
   app.use('/api', bookingRoutes(bookingService(db, clock)));
   app.use(() => {
     throw new AppError(404, 'NOT_FOUND', 'Resource not found.');
