@@ -33,3 +33,12 @@ resolve gaps in that assessment and can be changed with matching tests.
 13. Readiness reports database connectivity; liveness reports process health.
 14. Tests use actual PostgreSQL, isolated data and controlled clocks. They do not
     depend on an external clock, arbitrary sleep or test execution order.
+15. A ticket price is at most 1000000.00 and seat counts are at most 2147483647.
+    Booking totals use BigInt and serialize as decimal strings, preserving exact
+    values beyond JavaScript's safe-integer range.
+16. Passwords contain 15-128 characters and are never silently trimmed. JWTs
+    require subject, issuer, audience, issued-at and expiry; future issued-at
+    times and tokens older than the session lifetime are rejected.
+17. Timestamp offsets are within 14 hours; the resulting UTC year is 0001-9999.
+    This rejects values unsupported by PostgreSQL or the public date contract at
+    the HTTP boundary rather than surfacing a database error.
