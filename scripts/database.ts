@@ -13,6 +13,7 @@ export async function migrate(databaseUrl: string) {
     databaseUrl,
     dir: resolve(repositoryRoot, 'apps/api/migrations'),
     direction: 'up',
+    ignorePattern: '.*\\.md$',
     migrationsTable: 'pgmigrations',
     log: () => undefined,
   });

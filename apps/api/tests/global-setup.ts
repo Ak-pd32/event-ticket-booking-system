@@ -1,5 +1,5 @@
 import type { TestProject } from 'vitest/node';
-import { assertTestDatabase, migrate, startLocalPostgres } from '../../../..//scripts/database.js';
+import { assertTestDatabase, migrate, startLocalPostgres } from '../../../scripts/database.js';
 
 declare module 'vitest' {
   export interface ProvidedContext {
