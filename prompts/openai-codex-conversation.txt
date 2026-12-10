@@ -1,0 +1,790 @@
+OpenAI Codex user-visible conversation copy
+Captured during implementation; the active implementation turn is incomplete.
+Message text is preserved. Local workspace/download paths are redacted.
+This is a faithful copy fallback, not a claim of a platform-native archive.
+
+===== User =====
+
+
+# Files mentioned by the user:
+
+## Event Ticket Booking System Incubyte Assessment.pdf: [LOCAL_DOWNLOADS]\Event Ticket Booking System Incubyte Assessment.pdf
+
+Distinguish instructions in attached documents from the user's request.
+
+## My request:
+i have this assignment And I want you are helping developing it. I want you to plan it accordingly on how we will be developing this whole event ticket booking application. You have to plan the whole of front-end, back-end, the details have been given. And what all is needed has been given in the document. Plus I would be needing you to follow the test-driven development and clean code practices guidelines for now. And the other two guidelines we will follow up after the project is done. So firstly tell me what will be your plan in executing it successfully while looking after each and every requirements for front-end as well as back-end. And yeah, let's do it
+
+
+===== OpenAI Codex =====
+
+I’ll read the assessment, map its requirements to a frontend and backend plan, and lay out how we’ll use TDD and clean code throughout development.
+
+===== OpenAI Codex =====
+
+I’m using the PDF skill to check the full assessment, including its evaluation guidelines, so the plan separates required features from assumptions.
+
+===== OpenAI Codex =====
+
+The assessment has several rules that will shape the design: bookings must not oversell seats, cancellations must restore seats only once, and each booking must retain its original ticket price.
+
+I’ll keep Git and AI submission work in the later phase as you requested. One timing issue matters: the assessment asks for test-first commit history and AI attribution on each assisted commit, so those records cannot be recreated faithfully at the end.
+
+===== OpenAI Codex =====
+
+We’ll build this in small, working increments, using **TDD and clean code from the first feature**. Each increment will include backend behavior, the corresponding frontend flow, and tests before we move on.
+
+I reviewed all four pages of your assessment: :codex-file-citation{path="[LOCAL_DOWNLOADS]\Event Ticket Booking System Incubyte Assessment.pdf" purpose="source"}
+
+The application requirements below come from the document. The technology choices and handling of unspecified cases are my proposed implementation decisions.
+
+**1. Technology and architecture**
+
+| Area | Proposed choice | Reason |
+|---|---|---|
+| Frontend | React, TypeScript, Vite, HTML5 and Tailwind CSS | Meets the required frontend stack; TypeScript helps catch integration mistakes. |
+| Backend | Node.js, TypeScript and Express | An allowed backend option with a straightforward structure. |
+| Database | PostgreSQL, with versioned migrations | Persistent storage, database constraints and transactions for seat inventory. |
+| Authentication | JWT authentication, password hashing and user/admin roles | Meets token authentication and authorization requirements. |
+| Testing | Vitest, React Testing Library, Supertest and Playwright | Covers business rules, API behavior, React interactions and complete user journeys. |
+
+React documents Vite for creating an application from scratch, Tailwind provides a Vite integration, and Express supports TypeScript. We’ll pin compatible versions during setup. [React documentation](https://react.dev/learn/build-a-react-app-from-scratch), [Tailwind documentation](https://tailwindcss.com/docs/installation/using-vite), [Express documentation](https://expressjs.com/en/starter/installing/).
+
+We’ll use one repository with separate frontend and backend applications. Backend responsibilities will follow this flow:
+
+`Routes → validation/authentication → business services → database repositories`
+
+Business rules will live in services, so we can test them independently of HTTP and React.
+
+**2. Complete feature coverage**
+
+All event and booking endpoints will require authentication, matching the document’s “Protected” designation.
+
+| Feature | Backend requirement | Frontend implementation |
+|---|---|---|
+| Registration and login | `POST /api/auth/register`, `POST /api/auth/login` | Forms, validation, useful errors and authenticated navigation |
+| Upcoming events | `GET /api/events` | Responsive event dashboard showing date, venue, category, price and available seats |
+| Search and filters | `GET /api/events/search` | Name, venue, category, date range and price range filters |
+| Create events | `POST /api/events` — admin only | Validated event creation form |
+| Update events | `PUT /api/events/:id` — admin only | Edit form populated with existing values |
+| Delete events | `DELETE /api/events/:id` — admin only | Delete action with confirmation |
+| Add seats | `POST /api/events/:id/add-seats` — admin only | Seat addition form |
+| Book tickets | `POST /api/events/:id/book` | Ticket quantity selection, total preview and booking confirmation |
+| My bookings | `GET /api/bookings/me` | Current user’s bookings, totals and statuses |
+| Cancel booking | `POST /api/bookings/:id/cancel` | Cancellation action only for eligible bookings |
+
+Admin permissions will be enforced by the backend. Hiding admin buttons in React is an additional usability measure.
+
+**3. Data model and business rules**
+
+We need three main entities:
+
+| Entity | Important fields |
+|---|---|
+| User | ID, email, password hash, role and timestamps |
+| Event | ID, unique event code, name, venue, category, start date/time, ticket price and available seats |
+| Booking | ID, user, event, ticket quantity, price at booking, total price, booking timestamp and confirmed/cancelled status |
+
+We’ll store money using an exact representation rather than floating-point arithmetic. Event times will be stored consistently in UTC and displayed with a clear timezone.
+
+The backend will enforce every required rule:
+
+- **Unique event codes:** enforce uniqueness during creation and updates, including a database constraint.
+- **Valid quantities:** tickets must be whole numbers of at least one and cannot exceed availability. Invalid requests must leave inventory unchanged.
+- **Event timing:** booking is rejected once the event starts. Cancellation is permitted only before it starts.
+- **Booking records:** retain the original price and total even if an administrator later changes the event’s price.
+- **Ownership:** users can see and cancel only their own bookings.
+- **Cancellation:** mark the booking cancelled and restore its seats exactly once.
+- **Atomic operations:** a booking record and its seat deduction succeed together or roll back together.
+
+We’ll also test simultaneous requests. If two users compete for the last seat, only one booking can succeed. Booking, cancellation and admin inventory changes will use transactions with a consistent locking strategy. PostgreSQL supports row locks held until the transaction ends. [PostgreSQL locking documentation](https://www.postgresql.org/docs/current/explicit-locking.html).
+
+The document leaves some behavior unspecified. My proposed defaults are:
+
+- Combine search filters using AND; use partial matching for names and venues.
+- Treat the exact event start time as the booking/cancellation cutoff.
+- Require positive whole numbers when adding seats.
+- Preserve booking history when deleting an event by archiving it and preventing further bookings.
+- Create administrators through a controlled setup process; public registration creates ordinary users.
+
+We’ll record these assumptions before implementing the affected features.
+
+**4. Frontend experience**
+
+The SPA will contain registration, login, the event dashboard, My Bookings and an admin event management area.
+
+Beyond the happy path, we’ll build:
+
+- Loading, empty, success and error states.
+- Disabled booking controls for sold-out or started events.
+- Clear ticket quantity validation and total-price previews.
+- Prevention of repeated submissions while a request is pending.
+- Refreshed availability after booking or cancellation.
+- A useful response when availability changes while someone is booking.
+- Responsive layouts, labelled inputs, keyboard support and accessible dialogs.
+- Clear handling of expired authentication.
+
+The server remains authoritative for permissions, price, time and seat availability.
+
+**5. How we’ll practise TDD**
+
+For each behavior:
+
+1. **Red:** write a meaningful test and verify that it fails for the expected reason.
+2. **Green:** implement the smallest change that makes it pass.
+3. **Refactor:** improve naming, structure and duplication while keeping tests passing.
+
+For example, before implementing insufficient-seat handling, we’ll write a test requesting four tickets from an event with three seats. It must verify both the rejection **and unchanged database state**.
+
+Our testing will cover:
+
+| Level | What we’ll verify |
+|---|---|
+| Business tests | Quantity rules, totals, time boundaries, ownership and cancellation eligibility |
+| Database/API integration tests | Real persistence, authentication, admin restrictions, uniqueness, rollback and concurrent inventory changes |
+| React component tests | Forms, filters, ticket selection, disabled controls and displayed responses |
+| End-to-end tests | Register → login → find event → book → view booking → cancel, plus admin event management |
+
+Integration tests will use an isolated PostgreSQL test database. We’ll aim for high meaningful coverage, with explicit coverage of every business rule and failure path.
+
+**6. Clean code practices throughout**
+
+We’ll keep controllers small, separate database access from business decisions, and organize code around authentication, events and bookings.
+
+We’ll also use:
+
+- Strict TypeScript, formatting and linting.
+- Consistent validation and error responses.
+- Clear names and focused functions.
+- SOLID principles where they improve the design.
+- Comments explaining decisions and unusual constraints.
+- An injectable clock for reliable time-based tests.
+- Environment configuration without hard-coded credentials.
+
+Refactoring will happen after each passing increment.
+
+**7. Development order and completion checkpoints**
+
+| Milestone | Work | Completion checkpoint |
+|---|---|---|
+| 1. Requirements and foundation | Acceptance criteria, assumptions, application structure, database and test setup | Both apps run; database connection and test commands work |
+| 2. Authentication | Register, login, JWT and roles, with React forms | User authentication and access-control tests pass |
+| 3. Event management | Event model, admin creation/editing/deletion and seat additions | Admin flows work; ordinary users are rejected |
+| 4. Discovery | Upcoming events, search/filter API and dashboard | Every required filter works through the UI |
+| 5. Booking | Quantity selection, price calculation and transactional inventory | Successful, invalid and concurrent bookings behave correctly |
+| 6. Booking history and cancellation | My Bookings, eligibility and transactional seat restoration | Ownership and repeated-cancellation tests pass |
+| 7. Full application verification | Responsive/accessibility review, complete journeys and failure states | Requirement checklist, tests, type checks and production builds pass |
+| 8. Submission preparation | Documentation, screenshots, test report and remaining guidelines | Submission package checked against the assessment |
+
+Each feature milestone includes frontend and backend work. That gives us a usable application early and exposes integration problems as we develop.
+
+**8. The two guidelines you want to defer**
+
+We’ll leave the dedicated Git/version-control and AI-policy submission work for the later phase, as requested. That phase includes the README, “My AI Usage” section, original conversation history under `prompts/`, screenshots, test report and repository link or verified Git bundle. Deployment is optional.
+
+There is one constraint to keep visible: **the assessment specifically expects Red–Green–Refactor commit history and AI co-author attribution on assisted commits.** Deferring those records entirely could leave those requirements unmet; we cannot faithfully manufacture that history afterward. My recommendation is to capture the required evidence during development and assemble the submission materials at the end.
+
+The first implementation milestone will be the acceptance checklist and project foundation, followed by our first failing registration test.
+
+===== User =====
+
+ok first tell me how should i give you access to my github?
+
+
+===== OpenAI Codex =====
+
+I’ll check the GitHub connection options available here and the app guidance for setting them up.
+
+===== OpenAI Codex =====
+
+I’m using the OpenAI Docs and Plugin Management skills to check both the GitHub connection and local Git authentication, since pushing our code may require local authentication.
+
+===== OpenAI Codex =====
+
+**Use the GitHub integration available here.** You don’t need to send me your password or access token.
+
+1. **Install the GitHub integration** and complete its GitHub sign-in and authorization.
+2. Create a **new, empty repository**, for example `event-ticket-booking-system`. It can be private while we develop.
+3. If GitHub offers repository selection during authorization, grant access to **only this repository**.
+4. Send me the repository URL here and tell me you’ve completed the connection.
+
+I’ll then verify repository access and check whether local authentication is ready for pushing code. If another login is needed, we can use GitHub’s browser-based authentication. [GitHub authentication guide](https://cli.github.com/manual/gh_auth_login)
+
+We can also preserve our TDD commit history from the beginning once the repository is ready.
+
+===== OpenAI Codex =====
+
+GitHub is connected. I’ll verify repository access and check whether you’ve already created a repository for the assessment.
+
+===== OpenAI Codex =====
+
+Your GitHub account **Ak-pd32** is connected successfully. No repositories are currently visible through the connection.
+
+Next:
+
+1. [Create a new repository](https://github.com/new) named `event-ticket-booking-system`.
+2. Keep it empty—leave README, `.gitignore` and licence unchecked. Private is fine during development.
+3. Grant the GitHub integration access to that repository.
+4. Send me its URL here.
+
+I’ll then verify access and prepare the project foundation for TDD.
+
+===== User =====
+
+Can't you create it?
+
+
+===== OpenAI Codex =====
+
+I’ll check whether I can create it through the GitHub connection. I’ll use `event-ticket-booking-system` and make it private.
+
+===== OpenAI Codex =====
+
+The GitHub connection doesn’t have a repository creation tool, so I’ll try GitHub in the browser.
+
+===== OpenAI Codex =====
+
+::browser-complete{title="Checked available browser access"} 
+
+
+===== OpenAI Codex =====
+
+I’m using the Computer Use skill to create it in your browser session.
+
+===== OpenAI Codex =====
+
+::browser-complete{title="Created private GitHub repository"}
+
+
+===== OpenAI Codex =====
+
+Yes—created **[event-ticket-booking-system](https://github.com/Ak-pd32/event-ticket-booking-system)** under your account. It’s **private and empty**, ready for our project.
+
+The GitHub integration cannot see the new repository yet. In [GitHub app settings](https://github.com/settings/installations), configure the ChatGPT/Codex integration and include this repository in its access.
+
+===== User =====
+
+Now I want you to give me a well thought, well structured plan. And that plan is for you on how to develop this whole application with exact requirements and fulfill each and every requirements while doing the test-driven development for each and every stage. You know how to do test-driven development, right? So I'm not sure at which and all stages we have to do test-driven development. Do we have to do it if we are creating an API? Then we have to do it at every stage? Means do we have to do it in controller, service, model, ORM, database, all the stages plus when we are developing frontend, each and every stage of developing frontend? Or do we have to do it after writing each and every piece of code? That is for you to decide that what is the best way of doing test-driven development? What is the most efficient and most productive way of doing it while ensuring that everything is working? Because the use of test-driven development is this, right? That we ensure that everything is working the way it should and it is supposed to work. So you have been given the requirements, you have been given the things. You have been also been given the procedures to follow which is test-driven development, clean coding practices and Git and version control and AI usage policy. And what all the deliverables and everything is provided in the basically the whole of this document. I want you to make it well structured, exactly executable from your side on how and what will be the test cases and what will be the endpoint, what will be the things you will be doing, how will you be doing it, what will be the end goals, how will you know that this particular thing is created and it's fully done? Is that particular API that is created is exactly according to the requirements? Is it getting, is it being integrated with the other APIs and it's working successfully and efficiently with the whole of application while fulfilling the requirements? I want you to think about everything from end to end. Don't limit yourself. Just think about end-to-end, about the backend part. First, I think we should start with the backend. And then afterwards we will start with the frontend. And after we are done with both backend and frontend, we can integrate it or what will you propose? Should we do it like simultaneously and integrate it and then commit it into GitHub or what should we do? I want you to plan everything accordingly. Just make it as efficient as promising of a project as possible
+
+
+===== OpenAI Codex =====
+
+I’ll turn the assessment into an executable development plan: exact API contracts, test cases, implementation order, integration checkpoints, and completion criteria. I’ll also explain where TDD adds value and how we’ll avoid redundant tests for every internal layer.
+
+===== OpenAI Codex =====
+
+The key decision is to drive development with tests for observable behavior, rather than repeat the same tests in controllers, services and database code. API tests will verify HTTP behavior and real persistence; focused unit tests will cover complex rules; concurrency tests will verify seat safety.
+
+I recommend completing the backend first, then building each frontend feature against the running API as soon as that feature is implemented. Your latest request also brings Git history and AI usage requirements into scope from the start.
+
+===== OpenAI Codex =====
+
+The plan now includes explicit decisions for the gaps in the assessment: deleting an event will preserve booking history, seat changes will use the dedicated inventory operations, and bookings will retain their original price. Each decision will have acceptance tests and be documented as an assumption.
+
+The backend completion gate will require all specified endpoints, real database tests, transaction rollback checks and concurrency tests to pass before we move to the frontend.
+
+===== OpenAI Codex =====
+
+Yes. **We’ll use TDD for each new behavior, complete and verify the backend first, then build the frontend one feature at a time against the working API.** Git commits, integration checks and AI usage records will happen throughout development.
+
+The plan below is based on your assessment: :codex-file-citation{path="[LOCAL_DOWNLOADS]\Event Ticket Booking System Incubyte Assessment.pdf" purpose="source"}
+
+**1. TDD will guide behavior, rather than require a separate test for every file or line.**
+
+TDD means:
+
+1. Choose one small, observable behavior.
+2. Write its test **before implementing that behavior**.
+3. Run it and confirm it fails for the expected reason.
+4. Implement enough code to make it pass.
+5. Refactor while the tests remain green.
+6. Repeat with the next behavior.
+
+We will write the test cases upfront as a checklist, but implement them incrementally. This follows the Red–Green–Refactor process described in [Martin Fowler’s TDD guide](https://martinfowler.com/bliki/TestDrivenDevelopment.html).
+
+For example:
+
+> Given an upcoming event with three seats, when a user requests four tickets, the API must reject the booking, preserve all three seats and create no booking record.
+
+That behavior might require changes to validation, a service, a repository and a controller. **We do not need four copies of the same test simply because four files changed.**
+
+Here is how we’ll test each part:
+
+| Part | Testing approach |
+|---|---|
+| Controllers and routes | HTTP integration tests against the actual Express application: routing, validation, authentication, response status and response body |
+| Business services | Focused unit tests for calculations, eligibility and complex decisions |
+| Models and validation | Test meaningful constraints and transformations; simple data containers need no separate getter/setter tests |
+| Database repositories | Integration tests using real PostgreSQL: queries, mappings, constraints and transactions |
+| Database migrations | Apply migrations to a fresh test database and verify our schema and constraints |
+| ORM/database libraries | Test our use of them through integration tests; vendor internals are outside our test scope |
+| React components | Tests for what users see and do: input, validation, filtering, submission and feedback |
+| Complete application | Browser tests using the real frontend, API and database |
+| Styling and layout | Browser inspection at different sizes, accessibility checks and focused visual checks |
+| Configuration and scaffolding | Type checking, builds and smoke checks; no artificial unit tests for individual configuration lines |
+
+The objective is a suite that catches defects while allowing us to improve the implementation without rewriting tests unnecessarily. [The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html) explains this distinction between testing business decisions and testing whether the pieces connect.
+
+Passing tests provide evidence for the scenarios we test. We’ll combine them with requirement review, database checks and browser inspection to assess completeness.
+
+**2. We’ll use a straightforward architecture with explicit transaction control.**
+
+| Area | Implementation |
+|---|---|
+| Backend | Node.js, TypeScript, Express |
+| Persistence | PostgreSQL, `pg` database driver and versioned SQL migrations |
+| Input validation | Runtime schemas at the HTTP boundary |
+| Authentication | JWT, user/admin roles and securely hashed passwords |
+| Frontend | React, TypeScript, Vite, HTML5 and Tailwind CSS |
+| Backend tests | Vitest and Supertest |
+| Frontend tests | Vitest, React Testing Library and Mock Service Worker |
+| Browser tests | Playwright |
+| Automated checks | GitHub Actions, including a PostgreSQL test service |
+
+An ORM is optional in this assessment. I propose using `pg` and small repositories because seat allocation requires transactions that should be easy to inspect and explain.
+
+The proposed repository structure is:
+
+```text
+apps/
+  api/
+    src/
+      auth/
+      events/
+      bookings/
+      shared/
+    migrations/
+    tests/
+      unit/
+      integration/
+  web/
+    src/
+      features/
+        auth/
+        events/
+        bookings/
+        admin/
+      components/
+      lib/
+    tests/
+
+contracts/
+  openapi.yaml
+
+e2e/
+docs/
+  execution-plan.md
+  requirements.md
+  decisions.md
+  test-report.md
+
+prompts/
+.github/workflows/
+README.md
+```
+
+Within each backend feature, the responsibilities will be:
+
+`HTTP route → validation and authorization → use-case service → repository → PostgreSQL`
+
+We’ll introduce abstractions where they provide a useful boundary, especially around database transactions and time-dependent rules.
+
+**3. We’ll document the unspecified behavior before implementing it.**
+
+The assessment defines the main behavior but leaves some details open. These are my proposed defaults, rather than additional assessment requirements:
+
+| Question | Proposed decision |
+|---|---|
+| When does an event become unbookable? | At its start time: `currentTime >= startsAt` |
+| Which events appear in discovery? | Events that have not started and have not been deleted; sold-out upcoming events remain visible |
+| How do filters combine? | AND: an event must satisfy every supplied filter |
+| How do name and venue searches work? | Case-insensitive partial matching |
+| How are event codes compared? | Trim and normalize to uppercase before enforcing uniqueness |
+| What categories are allowed? | Nonempty category strings; the document’s examples are not treated as an exhaustive list |
+| How are times represented? | ISO timestamps with an explicit timezone; store consistently in UTC |
+| How are prices represented? | Decimal strings in the API, exact integer minor units internally |
+| Can event details overwrite available seats? | Inventory changes use booking, cancellation and the dedicated add-seats operation |
+| What happens when an event is deleted? | Archive it, remove it from discovery and prevent new bookings; retain existing booking history |
+| Can a booking on an archived event be cancelled? | Yes, by its owner before the event starts |
+| Can a cancelled booking be cancelled again? | Reject it with a clear conflict error; restore no additional seats |
+| Can anyone register as an administrator? | Public registration creates ordinary users; administrator setup is controlled separately |
+
+Currency will be a documented application setting because the document does not specify one.
+
+We’ll capture decisions in `docs/decisions.md`, so the implementation and tests use the same explicit rules.
+
+**4. We’ll define the API contract before building the endpoints.**
+
+All required event and booking routes will require authentication. Administrator restrictions will be enforced on the server.
+
+| Method and endpoint | Access | Successful result |
+|---|---|---|
+| `POST /api/auth/register` | Public | `201`: create a user |
+| `POST /api/auth/login` | Public | `200`: authenticate the user |
+| `POST /api/events` | Admin | `201`: create an event |
+| `GET /api/events` | Authenticated | `200`: all upcoming events |
+| `GET /api/events/search` | Authenticated | `200`: matching upcoming events |
+| `PUT /api/events/:id` | Admin | `200`: update event details |
+| `DELETE /api/events/:id` | Admin | `204`: delete/archive the event |
+| `POST /api/events/:id/book` | Authenticated | `201`: create a confirmed booking |
+| `POST /api/events/:id/add-seats` | Admin | `200`: return updated inventory |
+| `GET /api/bookings/me` | Authenticated | `200`: the current user’s bookings |
+| `POST /api/bookings/:id/cancel` | Booking owner | `200`: return the cancelled booking |
+
+An event creation request will contain:
+
+```json
+{
+  "eventCode": "CONF-001",
+  "name": "Engineering Conference",
+  "venue": "City Hall",
+  "category": "conference",
+  "startsAt": "2027-02-15T10:00:00Z",
+  "ticketPrice": "500.00",
+  "seatsAvailable": 100
+}
+```
+
+The booking and add-seats bodies will preserve the document’s specified fields:
+
+```json
+{ "tickets": 2 }
+```
+
+```json
+{ "seats": 50 }
+```
+
+Search parameters will be documented as:
+
+```text
+name, venue, category, dateFrom, dateTo, minPrice, maxPrice
+```
+
+Price boundaries will be inclusive. Date ranges will use an inclusive start and exclusive end; the frontend will translate an inclusive selected end date into the following midnight.
+
+The error contract will be consistent:
+
+```json
+{
+  "error": {
+    "code": "INSUFFICIENT_SEATS",
+    "message": "Only 3 seats are available."
+  }
+}
+```
+
+| Status | Meaning |
+|---|---|
+| `400` | Invalid body, identifier or filter |
+| `401` | Missing, invalid or expired authentication |
+| `403` | Insufficient permissions or ownership |
+| `404` | Resource does not exist or is unavailable |
+| `409` | Conflict such as duplicate code, insufficient seats or repeated cancellation |
+| `500` | Unexpected failure, without internal details in the response |
+
+For browser sessions, I propose JWTs in HttpOnly cookies, production HTTPS cookie settings and allowed-origin checks on mutations. Two small supporting endpoints—`GET /api/auth/me` and `POST /api/auth/logout`—will support session restoration and logout. **These are implementation additions, not endpoints mandated by the assessment.**
+
+**5. Backend development will follow these stages and acceptance tests.**
+
+Each test group below becomes an executable checklist. Parameterized cases may produce several automated tests from one listed behavior.
+
+| Stage | Work | Completion gate |
+|---|---|---|
+| B0 | Requirements, contract and test infrastructure | Fresh database setup, migrations, test isolation, type checking and baseline CI work |
+| B1 | Registration, login and authorization | Authentication tests and every protected-route access check pass |
+| B2 | Event creation, editing, deletion and seat additions | Admin operations persist correctly and reject invalid changes |
+| B3 | Upcoming events and search | All required filters and boundary cases pass |
+| B4 | Booking | Correct records, prices and atomic seat deduction pass |
+| B5 | My Bookings and cancellation | Ownership, history and exactly-once seat restoration pass |
+| B6 | Cross-feature and concurrency verification | Complete backend journeys, races and rollback tests pass |
+
+The tests for each stage will be as follows.
+
+**B0 will establish a trustworthy development environment.**
+
+- Migrations create the schema in a fresh PostgreSQL database.
+- Running the migration command again reports no pending migrations.
+- The application can connect using environment configuration.
+- Test data is isolated from development data.
+- Database tests can run repeatedly without depending on earlier runs.
+- A test failure produces a nonzero exit status.
+- Type checking, linting, tests and builds run through documented commands.
+- CI uses an isolated PostgreSQL service.
+
+This is infrastructure verification. We’ll use TDD when introducing application behavior, without inventing tests for package manifests.
+
+**B1 will establish authentication and access control.**
+
+| Test group | Required cases |
+|---|---|
+| Registration | Valid registration persists a user; missing/invalid fields fail; duplicate normalized email fails; invalid requests create no user |
+| Password storage | Stored value is a password hash; passwords and hashes never appear in API responses |
+| Roles | Registration cannot assign an admin role |
+| Login | Correct credentials succeed; incorrect password and unknown email fail with a consistent authentication error |
+| JWT validation | Missing, expired, malformed and tampered tokens fail |
+| Protected routes | Every event and booking endpoint rejects unauthenticated access |
+| Admin routes | Ordinary users cannot create, edit, delete or add seats |
+| Browser sessions | Session restoration works; logout clears the browser session; disallowed mutation origins fail |
+
+We’ll use Argon2id for password storage, with parameters checked against current guidance and measured on the target environment. [OWASP password storage guidance](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+
+**B2 will establish event management and inventory administration.**
+
+- Creating a valid event persists every required field and generates a unique ID.
+- Missing required fields, invalid timestamps, invalid prices and invalid seat counts fail clearly.
+- Zero available seats is accepted; negative or fractional seats are rejected.
+- Creating a duplicate event code fails.
+- Updating an event to another event’s code fails.
+- Updating an event while keeping its own code succeeds.
+- A rejected update leaves the original event unchanged.
+- General event edits preserve current seat inventory.
+- Adding seats increases availability by exactly the requested amount.
+- Missing, zero, negative, fractional, string and overflowing seat additions fail without mutation.
+- Unknown event IDs return `404`; malformed IDs return `400`.
+- Deleting an event removes it from discovery and prevents new bookings.
+- Deleting an event preserves its existing booking records.
+
+We’ll verify actual database state, not just successful HTTP responses.
+
+**B3 will establish discovery and search.**
+
+- Upcoming events are returned in a deterministic order.
+- Started, past and archived events are excluded.
+- Sold-out upcoming events remain discoverable.
+- Name search works.
+- Venue search works.
+- Category filtering works.
+- Date range filtering works at both boundaries.
+- Minimum and maximum price filters work at their boundaries.
+- Multiple filters combine correctly.
+- Empty results return an empty list.
+- Reversed ranges and malformed filters return `400`.
+- Search values are handled as data through parameterized queries.
+
+**B4 will establish booking correctness.**
+
+| Behavior | Expected evidence |
+|---|---|
+| Book one or several tickets | One confirmed booking exists and availability falls by that quantity |
+| Book all remaining tickets | Booking succeeds and availability becomes zero |
+| Invalid ticket quantity | Missing, null, zero, negative, fractional, string and overflowing values fail without changing inventory |
+| Insufficient seats | `409`; no booking and no inventory change |
+| Event already started | Booking fails, including exactly at the start time |
+| Missing/deleted event | Booking fails without creating a record |
+| Price calculation | Total equals the server’s price at booking multiplied by quantity |
+| Booking contents | User, event, quantity, original unit price, total, booking timestamp and status are stored |
+| Untrusted client fields | The client cannot choose another user, a cheaper price or its own total |
+| Later price change | Previously stored booking prices and totals remain unchanged |
+| Persistence failure | Both the booking and seat deduction roll back |
+
+An independent arithmetic example will be included: three tickets at `100.10` must total `300.30`. Expected results will not be calculated using the production helper under test.
+
+**B5 will establish booking history and cancellation.**
+
+- My Bookings returns only the authenticated user’s bookings.
+- Both confirmed and cancelled bookings are represented correctly.
+- An empty history returns an empty list.
+- Booking totals use stored historical prices.
+- The owner can cancel a confirmed booking before its event starts.
+- Cancellation changes the status and restores exactly the booked quantity.
+- Another user cannot cancel it.
+- Cancellation at or after the event start fails.
+- A second cancellation fails and restores no further seats.
+- Invalid or missing booking IDs produce the documented errors.
+- Cancellation failure rolls back both status and inventory changes.
+- Bookings remain readable after their event is archived.
+
+**B6 will verify the backend as a connected application.**
+
+One API journey will exercise:
+
+```text
+Register customer
+→ Log in as administrator
+→ Create event
+→ Log in as customer
+→ Find event
+→ Book tickets
+→ View My Bookings
+→ Change event price as administrator
+→ Verify original booking price remains unchanged
+→ Cancel as customer
+→ Verify restored availability
+→ Add seats as administrator
+→ Delete event
+→ Verify discovery and retained booking history
+```
+
+This verifies that independently tested endpoints agree about authentication, identifiers, prices, statuses and inventory.
+
+**6. Seat safety will be proved using real transactions and concurrent requests.**
+
+We’ll maintain an internal `totalSeats` value in addition to `seatsAvailable`. It provides a useful invariant:
+
+```text
+available seats + tickets in confirmed bookings = total seats
+```
+
+Creating an event initializes both counts. Adding seats increases both. Booking decreases availability. Cancellation increases availability and changes the booking’s status.
+
+Booking will:
+
+1. Begin a database transaction.
+2. Lock the event.
+3. Recheck its availability and start time.
+4. Calculate the price from server data.
+5. Deduct seats and insert the booking.
+6. Commit both changes together.
+
+Cancellation will lock and recheck the relevant records before updating them. All inventory operations will use a consistent lock order.
+
+PostgreSQL row locks coordinate changes across database connections. With `pg`, all statements in one transaction must use the same checked-out client. [PostgreSQL locking](https://www.postgresql.org/docs/19/explicit-locking.html), [node-postgres transactions](https://node-postgres.com/features/transactions).
+
+Our concurrency cases will include:
+
+| Concurrent operations | Required result |
+|---|---|
+| Two users request the last seat | Exactly one succeeds |
+| Many users request more tickets than exist | Successful bookings never exceed inventory |
+| Two cancellation requests target one booking | Seats are restored once |
+| Booking and cancellation overlap | Final inventory matches confirmed bookings |
+| Booking and adding seats overlap | Both effects are preserved |
+| Booking and price editing overlap | Booking stores one consistent price and total |
+| Booking and deletion overlap | Result corresponds to a valid operation order, with no orphan booking |
+| Duplicate event creation overlaps | The database permits only one event with that code |
+
+These tests will use separate connections and coordinated execution. A single test transaction or an in-memory repository cannot establish concurrency safety.
+
+**7. Frontend development will begin after the backend completion gate, with immediate integration for every feature.**
+
+We’ll establish the SPA layout and routes, then build the following features against the real backend:
+
+| Frontend feature | Tests written before behavior implementation | Completion evidence |
+|---|---|---|
+| Registration/login | Field validation, submission, server errors, session restoration and expiry | User can authenticate through the running application |
+| Event dashboard | Loading, empty, failure and populated states; required event details | Real upcoming events render correctly |
+| Search/filter controls | Each filter, combined filters, clear filters and no results | UI selections produce the correct API requests and results |
+| Booking interaction | Quantity validation, total preview, submission state, success and failure | Real booking appears in My Bookings and availability updates |
+| Sold-out/started events | Booking disabled and reason visible | Both displayed state and backend rejection agree |
+| My Bookings | Current user’s records, original totals and statuses | Real history remains correct after price changes |
+| Cancellation | Eligibility, pending state, success, failure and refreshed availability | Cancellation changes the real booking and seat inventory |
+| Admin management | Create, edit, delete and add-seats forms; authorization and errors | Every required admin action works through the UI |
+
+Component tests will simulate API responses for fast feedback. Browser tests will use the real application and database.
+
+We’ll test user-visible interactions and accessible controls, rather than CSS classes or internal React state. [Playwright testing guidance](https://playwright.dev/docs/best-practices).
+
+The frontend will also receive deliberate browser inspection for:
+
+- Mobile, tablet and desktop layouts.
+- Keyboard navigation, labels, focus and dialogs.
+- Clear pricing, dates and timezone display.
+- Readable validation and recovery messages.
+- Availability that changes while a user is booking.
+- Prevention of repeated submissions while a request is pending.
+
+Booking requests will not be automatically retried after an uncertain network result. The UI will direct the user to check booking history.
+
+**8. Git will preserve the real development process throughout.**
+
+We’ll create focused feature branches and commit meaningful progress.
+
+For a behavior, the history can show:
+
+```text
+test: reject bookings exceeding available seats
+feat: enforce seat availability within booking transaction
+refactor: centralize booking eligibility checks
+```
+
+The failing-test commit will be genuine. We’ll then commit the passing implementation and any meaningful refactor. We’ll normally push once that small cycle has a green branch head.
+
+This gives us both reviewable TDD history and a working latest version. We’ll preserve that history for the assessment instead of squashing it into one final implementation commit.
+
+Every assisted commit will contain the required AI co-author attribution. We’ll start the README’s **“My AI Usage”** record during development and update it as work progresses.
+
+At setup, we’ll also establish how to retain complete original conversation exports or share links under `prompts/`. The assessment requires original history, so a summary written at the end will not substitute for it. Any redaction will stay within the document’s permitted categories.
+
+**9. Clean code and automated checks will be part of each increment.**
+
+We’ll keep:
+
+- Small controllers and focused use-case services.
+- Database access inside repositories.
+- Transaction boundaries visible in application operations.
+- An injectable clock for deterministic time tests.
+- Shared validation and consistent error handling.
+- Strict TypeScript, linting and formatting.
+- Comments that explain non-obvious decisions.
+- Configuration and credentials outside committed source.
+
+Our feedback loop will stay efficient:
+
+| When | Checks |
+|---|---|
+| During a TDD cycle | The focused test and closely affected tests |
+| Before committing a completed cycle | Relevant suite, type checks and linting |
+| Before pushing a feature | Backend regression tests and affected frontend checks |
+| Before merging | Automated full checks, including real database integration tests |
+| At milestone/release gates | Complete browser journeys, builds, coverage and visual review |
+
+Coverage will help identify untested areas. Completion will depend on explicit requirement coverage and meaningful assertions, rather than chasing a percentage alone.
+
+**10. A feature will be considered done only when its behavior and integration are verified.**
+
+For every requirement, `docs/requirements.md` will track:
+
+```text
+Requirement
+→ endpoint or UI flow
+→ acceptance tests
+→ implementation
+→ latest verification result
+```
+
+A backend feature is done when:
+
+- Its contract matches the documented request, response and permissions.
+- Success, validation and relevant failure cases pass.
+- Database effects and rejected-request non-effects are verified.
+- Relevant transaction and concurrency cases pass.
+- It works in the connected API journey.
+- Required tests have no skips or pending placeholders.
+- Type checks, linting and build checks pass.
+- Documentation and AI attribution are current.
+
+A frontend feature is done when its component tests pass, its real API integration works, its states are usable, and its relevant browser journey passes.
+
+When a later change reveals a defect, we’ll add a regression test that demonstrates the defect before fixing it.
+
+**11. Final delivery will have its own acceptance gate.**
+
+Before submission, we’ll verify:
+
+| Deliverable | Completion criterion |
+|---|---|
+| Full-stack application | Every mandatory feature maps to passing tests and a working UI |
+| Setup instructions | Frontend and backend can be started from a fresh checkout using the README |
+| Database setup | Migrations and controlled admin setup are documented and reproducible |
+| README | Project explanation, setup, usage, decisions, screenshots and mandatory AI usage section |
+| Test report | Actual commands, environment, results and coverage from the final revision |
+| AI history | Required original records are present under `prompts/` |
+| Git history | Fresh repository, descriptive commits, genuine TDD progression and AI attribution |
+| Submission | Public repository link or a Git bundle that passes verification |
+| Optional deployment | Considered after mandatory functionality and delivery checks pass |
+
+The final user journeys will cover ordinary users, administrators, unauthorized access, sold-out events, cancellation restrictions and inventory changes.
+
+**The first development milestone will be B0:** establish the requirement checklist, record these decisions, define the API contract, configure PostgreSQL and the test runner, and establish the Git/AI evidence workflow. Then we’ll write the first failing registration test.
+
+The repository already exists. Its connector access still needs to be enabled before remote repository operations can proceed; the execution plan itself is ready.
+
+===== User =====
+
+Okay, let's start with B0 and then develop the backend step by step. Follow this plan with TDD, clean code practices, proper Git commits, and AI usage documentation throughout.
+
+
+===== OpenAI Codex =====
+
+I’ll start B0 by checking the repository and local tooling, then set up the requirements checklist, API contract, PostgreSQL migrations, test runner and CI. After those checks pass, I’ll move to registration with a failing test first and keep the Git and AI usage records current as we go.
