@@ -1,0 +1,212 @@
+
+> event-ticket-booking-system@0.1.0 test
+> vitest run apps/api/tests/integration/bookings.test.ts
+
+
+ RUN  v5.1.2 C:/Users/Akash/Documents/Codex/2026-12-10/he/outputs/event-ticket-booking-system
+
+ ❯ apps/api/tests/integration/bookings.test.ts (18 tests | 16 failed) 1399ms
+   ❯ B4 ticket booking (18)
+     × creates a complete confirmed booking and deducts exactly its tickets 151ms
+     × allows booking all remaining seats 70ms
+     × rejects ticket quantity undefined without any mutation 67ms
+     × rejects ticket quantity null without any mutation 72ms
+     × rejects ticket quantity 0 without any mutation 76ms
+     × rejects ticket quantity -1 without any mutation 70ms
+     × rejects ticket quantity 1.5 without any mutation 68ms
+     × rejects ticket quantity 2 without any mutation 71ms
+     × rejects ticket quantity 2147483648 without any mutation 69ms
+     × rejects tickets exceeding availability without any mutation 66ms
+     × rejects an event starting at 2029-12-31T23:59:59Z 71ms
+     × rejects an event starting at 2030-01-01T00:00:00Z 71ms
+     × handles event id invalid 84ms
+     × rejects client-selected user, status, price or total fields 89ms
+     × preserves exact totals beyond the JavaScript safe-integer range 73ms
+     × rolls back the seat deduction if inserting the booking fails 76ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/api/tests/integration/bookings.test.ts > B4 ticket booking > creates a complete confirmed booking and deducts exactly its tickets
+AssertionError: expected 404 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 404
+
+ ❯ apps/api/tests/integration/bookings.test.ts:27:29
+     25|   it('creates a complete confirmed booking and deducts exactly its tic…
+     26|     const response = await book(3);
+     27|     expect(response.status).toBe(201);
+       |                             ^
+     28|     expect(response.body.data).toMatchObject({
+     29|       id: expect.any(String), userId, eventId, tickets: 3, unitPrice: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  apps/api/tests/integration/bookings.test.ts > B4 ticket booking > allows booking all remaining seats
+AssertionError: expected 404 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 404
+
+ ❯ apps/api/tests/integration/bookings.test.ts:41:37
+     39|
+     40|   it('allows booking all remaining seats', async () => {
+     41|     expect((await book(10)).status).toBe(201);
+       |                                     ^
+     42|     expect((await context.db.query('SELECT seats_available FROM events…
+     43|     const second = await book(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  apps/api/tests/integration/bookings.test.ts > B4 ticket booking > rejects ticket quantity undefined without any mutation
+ FAIL  apps/api/tests/integration/bookings.test.ts > B4 ticket booking > rejects ticket quantity null without any mutation
+ FAIL  apps/api/tests/integration/bookings.test.ts > B4 ticket booking > rejects ticket quantity 0 without any mutation
+ FAIL  apps/api/tests/integration/bookings.test.ts > B4 ticket booking > rejects ticket quantity -1 without any mutation
+ FAIL  apps/api/tests/integration/bookings.test.ts > B4 ticket booking > rejects ticket quantity 1.5 without any mutation
+ FAIL  apps/api/tests/integration/bookings.test.ts > B4 ticket booking > rejects ticket quantity 2 without any mutation
+ FAIL  apps/api/tests/integration/bookings.test.ts > B4 ticket booking > rejects ticket quantity 2147483648 without any mutation
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ apps/api/tests/integration/bookings.test.ts:49:42
+     47|
+     48|   it.each([undefined, null, 0, -1, 1.5, '2', 2147483648])('rejects tic…
+     49|     expect((await book(tickets)).status).toBe(400);
+       |                                          ^
+     50|     await unchanged();
+     51|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  apps/api/tests/integration/bookings.test.ts > B4 ticket booking > rejects tickets exceeding availability without any mutation
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ apps/api/tests/integration/bookings.test.ts:55:29
+     53|   it('rejects tickets exceeding availability without any mutation', as…
+     54|     const response = await book(11);
+     55|     expect(response.status).toBe(409);
+       |                             ^
+     56|     expect(response.body.error.code).toBe('INSUFFICIENT_SEATS');
+     57|     await unchanged();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  apps/api/tests/integration/bookings.test.ts > B4 ticket booking > rejects an event starting at 2029-12-31T23:59:59Z
+ FAIL  apps/api/tests/integration/bookings.test.ts > B4 ticket booking > rejects an event starting at 2030-01-01T00:00:00Z
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ apps/api/tests/integration/bookings.test.ts:63:29
+     61|     await context.db.query('UPDATE events SET starts_at=$1 WHERE id=$2…
+     62|     const response = await book(1);
+     63|     expect(response.status).toBe(409);
+       |                             ^
+     64|     expect(response.body.error.code).toBe('EVENT_STARTED');
+     65|     await unchanged();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  apps/api/tests/integration/bookings.test.ts > B4 ticket booking > handles event id invalid
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ apps/api/tests/integration/bookings.test.ts:75:40
+     73|
+     74|   it.each([['invalid', 400], ['11111111-1111-4111-8111-111111111111', …
+     75|     expect((await book(1, id)).status).toBe(status);
+       |                                        ^
+     76|     await unchanged();
+     77|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  apps/api/tests/integration/bookings.test.ts > B4 ticket booking > rejects client-selected user, status, price or total fields
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ apps/api/tests/integration/bookings.test.ts:83:29
+     81|       .set('Origin', ORIGIN).set('Cookie', cookie)
+     82|       .send({ tickets: 1, userId: crypto.randomUUID(), unitPrice: '0',…
+     83|     expect(response.status).toBe(400);
+       |                             ^
+     84|     await unchanged();
+     85|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  apps/api/tests/integration/bookings.test.ts > B4 ticket booking > preserves exact totals beyond the JavaScript safe-integer range
+AssertionError: expected 404 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 404
+
+ ❯ apps/api/tests/integration/bookings.test.ts:90:29
+     88|     await context.db.query('UPDATE events SET seats_available=21474836…
+     89|     const response = await book(2147483647);
+     90|     expect(response.status).toBe(201);
+       |                             ^
+     91|     expect(response.body.data.totalPrice).toBe('2147483647000000.00');
+     92|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  apps/api/tests/integration/bookings.test.ts > B4 ticket booking > rolls back the seat deduction if inserting the booking fails
+AssertionError: expected 404 to be 500 // Object.is equality
+
+- Expected
++ Received
+
+- 500
++ 404
+
+ ❯ apps/api/tests/integration/bookings.test.ts:100:31
+     98|     try {
+     99|       const response = await book(2);
+    100|       expect(response.status).toBe(500);
+       |                               ^
+    101|       expect(JSON.stringify(response.body)).not.toContain('forced book…
+    102|       await unchanged();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  16 failed | 2 passed (18)
+   Start at  00:50:40
+   Duration  7.67s (tests 71%, import 23%, transform 5%)
+
