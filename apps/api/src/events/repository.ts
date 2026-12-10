@@ -82,5 +82,11 @@ export function eventRepository(db: Pool) {
       );
       return result.rows[0]!;
     },
+    async reserve(client: PoolClient, id: string, tickets: number, now: Date) {
+      await client.query(
+        'UPDATE events SET seats_available=seats_available-$1,updated_at=$2 WHERE id=$3',
+        [tickets, now, id],
+      );
+    },
   };
 }
