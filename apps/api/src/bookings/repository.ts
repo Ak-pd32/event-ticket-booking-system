@@ -1,5 +1,6 @@
-import type { PoolClient } from 'pg';
+import type { Pool, PoolClient } from 'pg';
 import { money } from '../shared/money.js';
+import { AppError } from '../shared/errors.js';
 
 export interface BookingRow {
   id: string;
@@ -44,8 +45,47 @@ export function publicBooking(row: BookingRow) {
   };
 }
 
-export function bookingRepository() {
+async function readBooking(client: PoolClient, id: string) {
+  const result = await client.query<BookingRow>(`${bookingSelection} WHERE b.id=$1`, [id]);
+  const booking = result.rows[0];
+  if (!booking) throw new AppError(404, 'BOOKING_NOT_FOUND', 'Booking not found.');
+  return booking;
+}
+
+export function bookingRepository(db: Pool) {
   return {
+    async mine(userId: string) {
+      const result = await db.query<BookingRow>(
+        `${bookingSelection} WHERE b.user_id=$1 ORDER BY b.booked_at DESC,b.id DESC`,
+        [userId],
+      );
+      return result.rows;
+    },
+    async reference(client: PoolClient, id: string) {
+      const result = await client.query<Pick<BookingRow, 'user_id' | 'event_id'>>(
+        'SELECT user_id,event_id FROM bookings WHERE id=$1',
+        [id],
+      );
+      const reference = result.rows[0];
+      if (!reference) throw new AppError(404, 'BOOKING_NOT_FOUND', 'Booking not found.');
+      return reference;
+    },
+    async lock(client: PoolClient, id: string) {
+      const result = await client.query<Pick<BookingRow, 'user_id' | 'tickets' | 'status'>>(
+        'SELECT user_id,tickets,status FROM bookings WHERE id=$1 FOR UPDATE',
+        [id],
+      );
+      const booking = result.rows[0];
+      if (!booking) throw new AppError(404, 'BOOKING_NOT_FOUND', 'Booking not found.');
+      return booking;
+    },
+    async cancel(client: PoolClient, id: string, now: Date) {
+      await client.query("UPDATE bookings SET status='cancelled',cancelled_at=$1 WHERE id=$2", [
+        now,
+        id,
+      ]);
+      return readBooking(client, id);
+    },
     async create(
       client: PoolClient,
       input: {
@@ -69,10 +109,7 @@ export function bookingRepository() {
           input.bookedAt,
         ],
       );
-      const result = await client.query<BookingRow>(`${bookingSelection} WHERE b.id=$1`, [
-        inserted.rows[0]!.id,
-      ]);
-      return result.rows[0]!;
+      return readBooking(client, inserted.rows[0]!.id);
     },
   };
 }

@@ -1,0 +1,39 @@
+
+> event-ticket-booking-system@0.1.0 check
+> npm run typecheck && npm run lint && npm run format:check && npm run test && npm run build
+
+
+> event-ticket-booking-system@0.1.0 typecheck
+> tsc --noEmit
+
+
+> event-ticket-booking-system@0.1.0 lint
+> eslint .
+
+
+> event-ticket-booking-system@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> event-ticket-booking-system@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/Akash/Documents/Codex/2026-12-10/he/outputs/event-ticket-booking-system
+
+
+ Test Files  7 passed (7)
+      Tests  128 passed (128)
+   Start at  00:55:57
+   Duration  23.33s (tests 72%, import 26%, transform 1%)
+
+
+> event-ticket-booking-system@0.1.0 build
+> npm run build --workspaces --if-present
+
+
+> @event-booking/api@0.1.0 build
+> tsc --project tsconfig.build.json
+
