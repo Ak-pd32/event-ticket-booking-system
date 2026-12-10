@@ -83,8 +83,15 @@ export async function createEvent(db: Pool, overrides: Partial<typeof EVENT> = {
   const result = await db.query<{ id: string }>(
     `INSERT INTO events (event_code, name, venue, category, starts_at, ticket_price_minor,
       seats_available, total_seats) VALUES ($1,$2,$3,$4,$5,$6,$7,$7) RETURNING id`,
-    [value.eventCode, value.name, value.venue, value.category, value.startsAt,
-      Math.round(Number(value.ticketPrice) * 100), value.seatsAvailable],
+    [
+      value.eventCode,
+      value.name,
+      value.venue,
+      value.category,
+      value.startsAt,
+      Math.round(Number(value.ticketPrice) * 100),
+      value.seatsAvailable,
+    ],
   );
   return { ...value, id: result.rows[0]!.id };
 }

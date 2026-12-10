@@ -1,0 +1,13 @@
+
+> event-ticket-booking-system@0.1.0 test
+> vitest run apps/api/tests/integration/events.test.ts
+
+
+ RUN  v5.1.2 C:/Users/Akash/Documents/Codex/2026-12-10/he/outputs/event-ticket-booking-system
+
+
+ Test Files  1 passed (1)
+      Tests  33 passed (33)
+   Start at  00:45:04
+   Duration  9.47s (tests 81%, import 14%, transform 4%)
+
