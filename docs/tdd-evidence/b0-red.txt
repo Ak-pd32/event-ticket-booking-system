@@ -1,0 +1,205 @@
+
+> event-ticket-booking-system@0.1.0 test
+> vitest run apps/api/tests/integration/foundation.test.ts
+
+
+ RUN  v5.1.2 C:/Users/Akash/Documents/Codex/2026-12-10/he/outputs/event-ticket-booking-system
+
+ ❯ apps/api/tests/integration/foundation.test.ts (11 tests | 9 failed) 297ms
+   ❯ B0 foundation (11)
+     × reports liveness without exposing configuration 30ms
+     × reports readiness only when PostgreSQL answers 6ms
+     × returns a safe 503 when PostgreSQL is unavailable 4ms
+     × returns the documented JSON error for an unknown route 5ms
+     × rejects malformed JSON with a safe error 4ms
+     × creates the persistent users, events and bookings tables 153ms
+     × preserves data when a separate application pool reconnects 12ms
+     × enforces role, email normalization and event inventory constraints in PostgreSQL 36ms
+     × has a valid OpenAPI contract covering every required endpoint 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/api/tests/integration/foundation.test.ts > B0 foundation > reports liveness without exposing configuration
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ apps/api/tests/integration/foundation.test.ts:21:29
+     19|   it('reports liveness without exposing configuration', async () => {
+     20|     const response = await request(createApp({ db })).get('/api/health…
+     21|     expect(response.status).toBe(200);
+       |                             ^
+     22|     expect(response.body).toEqual({ data: { status: 'ok' } });
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  apps/api/tests/integration/foundation.test.ts > B0 foundation > reports readiness only when PostgreSQL answers
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ apps/api/tests/integration/foundation.test.ts:27:29
+     25|   it('reports readiness only when PostgreSQL answers', async () => {
+     26|     const response = await request(createApp({ db })).get('/api/ready'…
+     27|     expect(response.status).toBe(200);
+       |                             ^
+     28|     expect(response.body).toEqual({ data: { status: 'ready' } });
+     29|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  apps/api/tests/integration/foundation.test.ts > B0 foundation > returns a safe 503 when PostgreSQL is unavailable
+AssertionError: expected 404 to be 503 // Object.is equality
+
+- Expected
++ Received
+
+- 503
++ 404
+
+ ❯ apps/api/tests/integration/foundation.test.ts:35:29
+     33|     await unavailable.end();
+     34|     const response = await request(createApp({ db: unavailable })).get…
+     35|     expect(response.status).toBe(503);
+       |                             ^
+     36|     expect(response.body).toEqual({
+     37|       error: { code: 'DATABASE_UNAVAILABLE', message: 'Database is una…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  apps/api/tests/integration/foundation.test.ts > B0 foundation > returns the documented JSON error for an unknown route
+AssertionError: expected {} to deeply equal { error: { code: 'NOT_FOUND', …(1) } }
+
+- Expected
++ Received
+
+- {
+-   "error": {
+-     "code": "NOT_FOUND",
+-     "message": "Resource not found.",
+-   },
+- }
++ {}
+
+ ❯ apps/api/tests/integration/foundation.test.ts:44:27
+     42|     const response = await request(createApp({ db })).get('/api/no-suc…
+     43|     expect(response.status).toBe(404);
+     44|     expect(response.body).toEqual({
+       |                           ^
+     45|       error: { code: 'NOT_FOUND', message: 'Resource not found.' },
+     46|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  apps/api/tests/integration/foundation.test.ts > B0 foundation > rejects malformed JSON with a safe error
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ apps/api/tests/integration/foundation.test.ts:54:29
+     52|       .set('Content-Type', 'application/json')
+     53|       .send('{');
+     54|     expect(response.status).toBe(400);
+       |                             ^
+     55|     expect(response.body.error.code).toBe('INVALID_JSON');
+     56|     expect(JSON.stringify(response.body)).not.toMatch(/stack|SyntaxErr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  apps/api/tests/integration/foundation.test.ts > B0 foundation > creates the persistent users, events and bookings tables
+AssertionError: expected [ 'pgmigrations' ] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+  [
+    "pgmigrations",
+-   "users",
+-   "events",
+-   "bookings",
+  ]
+
+ ❯ apps/api/tests/integration/foundation.test.ts:63:54
+     61|       "SELECT table_name FROM information_schema.tables WHERE table_sc…
+     62|     );
+     63|     expect(result.rows.map((row) => row.table_name)).toEqual(
+       |                                                      ^
+     64|       expect.arrayContaining(['users', 'events', 'bookings']),
+     65|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  apps/api/tests/integration/foundation.test.ts > B0 foundation > preserves data when a separate application pool reconnects
+error: relation "users" does not exist
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ apps/api/tests/integration/foundation.test.ts:74:5
+     72|   it('preserves data when a separate application pool reconnects', asy…
+     73|     const id = randomUUID();
+     74|     await db.query('INSERT INTO users (id, email, password_hash) VALUE…
+       |     ^
+     75|       id,
+     76|       `${id}@example.test`,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  apps/api/tests/integration/foundation.test.ts > B0 foundation > enforces role, email normalization and event inventory constraints in PostgreSQL
+AssertionError: expected error: relation "users" does not exist { …(15) } to match object { code: '23514' }
+(17 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "23514",
++ DatabaseError {
++   "code": "42P01",
+  }
+
+ ❯ apps/api/tests/integration/foundation.test.ts:94:8
+     92|       await expect(
+     93|         client.query("INSERT INTO users (email, password_hash, role) V…
+     94|       ).rejects.toMatchObject({ code: '23514' });
+       |        ^
+     95|       await expect(
+     96|         client.query("INSERT INTO users (email, password_hash) VALUES …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  apps/api/tests/integration/foundation.test.ts > B0 foundation > has a valid OpenAPI contract covering every required endpoint
+AssertionError: OpenAPI contract must exist: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ apps/api/tests/integration/foundation.test.ts:111:61
+    109|   it('has a valid OpenAPI contract covering every required endpoint', …
+    110|     const path = resolve(repositoryRoot, 'contracts/openapi.yaml');
+    111|     expect(existsSync(path), 'OpenAPI contract must exist').toBe(true);
+       |                                                             ^
+    112|     const spec = await SwaggerParser.validate(path);
+    113|     const required = [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 2 passed (11)
+   Start at  00:33:37
+   Duration  6.87s (import 58%, tests 34%, transform 7%, worker 1%)
+
