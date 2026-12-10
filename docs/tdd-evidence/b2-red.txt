@@ -1,0 +1,298 @@
+
+> event-ticket-booking-system@0.1.0 test
+> vitest run apps/api/tests/integration/events.test.ts
+
+
+ RUN  v5.1.2 C:/Users/Akash/Documents/Codex/2026-12-10/he/outputs/event-ticket-booking-system
+
+ ❯ apps/api/tests/integration/events.test.ts (33 tests | 32 failed) 2499ms
+   ❯ B2 event administration (33)
+     × creates an event with normalized code and every required field 157ms
+     × rejects invalid event fields without persistence: {"name":""} 64ms
+     × rejects invalid event fields without persistence: {"eventCode":" "} 63ms
+     × rejects invalid event fields without persistence: {"venue":""} 67ms
+     × rejects invalid event fields without persistence: {"category":""} 66ms
+     × rejects invalid event fields without persistence: {"startsAt":"2030-01-01T10:00:00"} 70ms
+     × rejects invalid event fields without persistence: {"startsAt":"invalid"} 69ms
+     × rejects invalid event fields without persistence: {"ticketPrice":"-1.00"} 68ms
+     × rejects invalid event fields without persistence: {"ticketPrice":"1.001"} 80ms
+     × rejects invalid event fields without persistence: {"ticketPrice":1} 76ms
+     × rejects invalid event fields without persistence: {"ticketPrice":"1000000.01"} 69ms
+     × rejects invalid event fields without persistence: {"seatsAvailable":-1} 75ms
+     × rejects invalid event fields without persistence: {"seatsAvailable":1.5} 80ms
+     × rejects invalid event fields without persistence: {"seatsAvailable":"2"} 84ms
+     × rejects invalid event fields without persistence: {"seatsAvailable":2147483648} 77ms
+     × rejects invalid event fields without persistence: {"unexpected":true} 73ms
+     × accepts free events with zero seats 76ms
+     × rejects a duplicate normalized event code 82ms
+     × updates metadata while preserving inventory and its own event code 82ms
+     × rejects a duplicate code on update and leaves the original record unchanged 82ms
+     × rejects inventory overwrite through metadata PUT 68ms
+     × adds exactly the requested seats to availability and total capacity 72ms
+     × rejects seat addition undefined without changing inventory 70ms
+     × rejects seat addition null without changing inventory 82ms
+     × rejects seat addition 0 without changing inventory 68ms
+     × rejects seat addition -1 without changing inventory 76ms
+     × rejects seat addition 1.5 without changing inventory 69ms
+     × rejects seat addition 2 without changing inventory 75ms
+     × rejects seat addition 2147483648 without changing inventory 72ms
+     × rejects capacity overflow without changing seats 74ms
+     × archives an event and rejects repeated deletion and seat additions 73ms
+     × handles event id invalid 70ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 32 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > creates an event with normalized code and every required field
+AssertionError: expected 404 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 404
+
+ ❯ apps/api/tests/integration/events.test.ts:18:29
+     16|       .set('Origin', ORIGIN).set('Cookie', cookie)
+     17|       .send({ ...EVENT, eventCode: ' conf-001 ' });
+     18|     expect(response.status).toBe(201);
+       |                             ^
+     19|     expect(response.body.data).toEqual({
+     20|       ...EVENT, startsAt: '2030-02-15T10:00:00.000Z', id: expect.any(S…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects invalid event fields without persistence: {"name":""}
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects invalid event fields without persistence: {"eventCode":" "}
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects invalid event fields without persistence: {"venue":""}
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects invalid event fields without persistence: {"category":""}
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects invalid event fields without persistence: {"startsAt":"2030-01-01T10:00:00"}
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects invalid event fields without persistence: {"startsAt":"invalid"}
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects invalid event fields without persistence: {"ticketPrice":"-1.00"}
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects invalid event fields without persistence: {"ticketPrice":"1.001"}
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects invalid event fields without persistence: {"ticketPrice":1}
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects invalid event fields without persistence: {"ticketPrice":"1000000.01"}
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects invalid event fields without persistence: {"seatsAvailable":-1}
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects invalid event fields without persistence: {"seatsAvailable":1.5}
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects invalid event fields without persistence: {"seatsAvailable":"2"}
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects invalid event fields without persistence: {"seatsAvailable":2147483648}
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects invalid event fields without persistence: {"unexpected":true}
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ apps/api/tests/integration/events.test.ts:37:29
+     35|     const response = await request(context.app).post('/api/events')
+     36|       .set('Origin', ORIGIN).set('Cookie', cookie).send({ ...EVENT, ..…
+     37|     expect(response.status).toBe(400);
+       |                             ^
+     38|     expect((await context.db.query('SELECT count(*) FROM events')).row…
+     39|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > accepts free events with zero seats
+AssertionError: expected 404 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 404
+
+ ❯ apps/api/tests/integration/events.test.ts:45:29
+     43|       .set('Origin', ORIGIN).set('Cookie', cookie)
+     44|       .send({ ...EVENT, ticketPrice: '0', seatsAvailable: 0 });
+     45|     expect(response.status).toBe(201);
+       |                             ^
+     46|     expect(response.body.data.ticketPrice).toBe('0.00');
+     47|     expect(response.body.data.seatsAvailable).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects a duplicate normalized event code
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ apps/api/tests/integration/events.test.ts:54:29
+     52|     const response = await request(context.app).post('/api/events')
+     53|       .set('Origin', ORIGIN).set('Cookie', cookie).send({ ...EVENT, ev…
+     54|     expect(response.status).toBe(409);
+       |                             ^
+     55|     expect(response.body.error.code).toBe('EVENT_CODE_EXISTS');
+     56|     expect((await context.db.query('SELECT count(*) FROM events')).row…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > updates metadata while preserving inventory and its own event code
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ apps/api/tests/integration/events.test.ts:64:29
+     62|       .set('Origin', ORIGIN).set('Cookie', cookie)
+     63|       .send({ ...metadata(), name: 'Updated', ticketPrice: '123.45' });
+     64|     expect(response.status).toBe(200);
+       |                             ^
+     65|     expect(response.body.data).toMatchObject({ name: 'Updated', ticket…
+     66|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects a duplicate code on update and leaves the original record unchanged
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ apps/api/tests/integration/events.test.ts:73:29
+     71|     const response = await request(context.app).put(`/api/events/${eve…
+     72|       .set('Origin', ORIGIN).set('Cookie', cookie).send({ ...metadata(…
+     73|     expect(response.status).toBe(409);
+       |                             ^
+     74|     const row = (await context.db.query('SELECT event_code, name FROM …
+     75|     expect(row).toEqual({ event_code: 'SECOND', name: EVENT.name });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects inventory overwrite through metadata PUT
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ apps/api/tests/integration/events.test.ts:82:29
+     80|     const response = await request(context.app).put(`/api/events/${eve…
+     81|       .set('Origin', ORIGIN).set('Cookie', cookie).send(EVENT);
+     82|     expect(response.status).toBe(400);
+       |                             ^
+     83|   });
+     84|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > adds exactly the requested seats to availability and total capacity
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ apps/api/tests/integration/events.test.ts:89:29
+     87|     const response = await request(context.app).post(`/api/events/${ev…
+     88|       .set('Origin', ORIGIN).set('Cookie', cookie).send({ seats: 50 });
+     89|     expect(response.status).toBe(200);
+       |                             ^
+     90|     expect(response.body.data).toMatchObject({ seatsAvailable: 60, tot…
+     91|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects seat addition undefined without changing inventory
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects seat addition null without changing inventory
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects seat addition 0 without changing inventory
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects seat addition -1 without changing inventory
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects seat addition 1.5 without changing inventory
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects seat addition 2 without changing inventory
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects seat addition 2147483648 without changing inventory
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ apps/api/tests/integration/events.test.ts:97:29
+     95|     const response = await request(context.app).post(`/api/events/${ev…
+     96|       .set('Origin', ORIGIN).set('Cookie', cookie).send({ seats });
+     97|     expect(response.status).toBe(400);
+       |                             ^
+     98|     const row = (await context.db.query('SELECT seats_available, total…
+     99|     expect(row).toEqual({ seats_available: 10, total_seats: 10 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > rejects capacity overflow without changing seats
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ apps/api/tests/integration/events.test.ts:106:29
+    104|     const response = await request(context.app).post(`/api/events/${ev…
+    105|       .set('Origin', ORIGIN).set('Cookie', cookie).send({ seats: 1 });
+    106|     expect(response.status).toBe(409);
+       |                             ^
+    107|     expect((await context.db.query('SELECT seats_available FROM events…
+    108|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > archives an event and rejects repeated deletion and seat additions
+AssertionError: expected 404 to be 204 // Object.is equality
+
+- Expected
++ Received
+
+- 204
++ 404
+
+ ❯ apps/api/tests/integration/events.test.ts:114:29
+    112|     const response = await request(context.app).delete(`/api/events/${…
+    113|       .set('Origin', ORIGIN).set('Cookie', cookie);
+    114|     expect(response.status).toBe(204);
+       |                             ^
+    115|     expect((await context.db.query('SELECT archived_at FROM events WHE…
+    116|     const repeat = await request(context.app).delete(`/api/events/${ev…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  apps/api/tests/integration/events.test.ts > B2 event administration > handles event id invalid
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ apps/api/tests/integration/events.test.ts:127:29
+    125|     const response = await request(context.app).put(`/api/events/${id}…
+    126|       .set('Origin', ORIGIN).set('Cookie', cookie).send(metadata());
+    127|     expect(response.status).toBe(status);
+       |                             ^
+    128|   });
+    129| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  32 failed | 1 passed (33)
+   Start at  00:43:27
+   Duration  8.92s (tests 82%, import 15%, transform 4%)
+

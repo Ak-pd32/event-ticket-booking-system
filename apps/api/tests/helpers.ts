@@ -67,3 +67,29 @@ export async function login(app: Express, email: string) {
   const cookies = response.headers['set-cookie'] as unknown as string[];
   return cookies.map((cookie) => cookie.split(';')[0]).join('; ');
 }
+
+export const EVENT = {
+  eventCode: 'CONF-001',
+  name: 'Engineering Conference',
+  venue: 'City Hall',
+  category: 'conference',
+  startsAt: '2030-02-15T10:00:00Z',
+  ticketPrice: '100.10',
+  seatsAvailable: 10,
+};
+
+export async function createEvent(db: Pool, overrides: Partial<typeof EVENT> = {}) {
+  const value = { ...EVENT, ...overrides };
+  const result = await db.query<{ id: string }>(
+    `INSERT INTO events (event_code, name, venue, category, starts_at, ticket_price_minor,
+      seats_available, total_seats) VALUES ($1,$2,$3,$4,$5,$6,$7,$7) RETURNING id`,
+    [value.eventCode, value.name, value.venue, value.category, value.startsAt,
+      Math.round(Number(value.ticketPrice) * 100), value.seatsAvailable],
+  );
+  return { ...value, id: result.rows[0]!.id };
+}
+
+export async function adminSession(db: Pool, app: Express) {
+  const user = await createUser(db, 'admin');
+  return login(app, user.email);
+}
