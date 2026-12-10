@@ -6,8 +6,9 @@ HTML5 and Tailwind CSS. Backend and frontend completion are tracked separately.
 
 ## Current status
 
-B0 foundation and B1 authentication are implemented and verified (39 passing tests).
-Event and booking features, and the frontend, remain in progress.
+B0-B6 backend features are implemented and verified with 168 tests, including
+real PostgreSQL integration, coordinated concurrency and a complete API journey.
+The React frontend remains a separate, pending milestone.
 See [requirements](docs/requirements.md), [decisions](docs/decisions.md), and the
 [execution plan](docs/execution-plan.md).
 
@@ -36,6 +37,50 @@ secret and HTTPS, run migrations, `npm run build`, then `npm start`.
 Checks are `npm test`, `npm run test:unit`, `npm run typecheck`, `npm run lint`,
 `npm run format:check`, `npm run build`, and the combined `npm run check`.
 
+## Administrator setup
+
+Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (15-128 characters) in your terminal session.
+With `npm run dev:local` running, use `npm run admin:create -- --local` from a second
+terminal. For an external database, configure `DATABASE_URL` and run
+`npm run admin:create`. Clear the password environment variable afterwards.
+The command fails if the account already exists; it never silently promotes an
+ordinary user or resets a password. Public registration always creates ordinary users.
+
+## API usage and integration
+
+The [OpenAPI contract](contracts/openapi.yaml) documents every required endpoint,
+request, response and permission. All event and booking routes require the session
+cookie obtained through login. The API uses exact decimal strings for money.
+State-changing requests must send an `Origin` header equal to `APP_ORIGIN`, including
+requests from API clients. Browser cookies are HttpOnly and SameSite=Lax; production
+requires HTTPS and Secure cookies. Logout clears the browser cookie; previously
+copied JWTs expire after 30 minutes rather than being centrally revoked.
+
+The future SPA will call relative `/api` URLs through a Vite development proxy and
+a same-origin production proxy. That integration avoids cross-origin cookie handling.
+Authentication failures return 401; permission/origin failures 403; invalid inputs
+400; missing resources 404; business conflicts 409. The public health and readiness
+routes are `/api/health` and `/api/ready`.
+
+Event deletion archives the event and preserves booking history. Inventory changes
+use booking, cancellation and add-seats; metadata PUT cannot overwrite inventory.
+Upcoming lists include sold-out events. See [decisions](docs/decisions.md) for the
+timestamp, search, money and validation boundaries chosen where the assessment is silent.
+
+## Test structure
+
+HTTP tests exercise the real routes, services, queries and PostgreSQL together.
+Unit tests cover isolated configuration and money rules. Concurrency tests hold a
+real row lock and observe queued PostgreSQL sessions before releasing it; they do
+not infer races from arbitrary sleeps. Database triggers inject write failures to
+verify full transaction rollback. The API journey validates actual response bodies
+against OpenAPI. Test databases are disposable and must end in `_test`.
+
+`npm run check` includes coverage and a production build. HTML coverage is generated
+under `coverage/`; CI writes the metrics to its job summary and attempts an optional,
+time-limited artifact upload. Required quality checks remain blocking. See the [test report](docs/test-report.md)
+and [requirement mapping](docs/requirements.md) for the current verified scope.
+
 ## Development process
 
 Write a behavior test, observe the expected failure, implement it, then refactor.
@@ -56,6 +101,13 @@ Passing generated tests alone is not treated as proof of completeness: HTTP,
 database constraints, independent expected values, concurrency and manual review
 provide additional checks. The owner should review the implementation and be
 ready to explain these decisions in the interview.
+
+During this backend milestone, test-first implementation and final verification
+identified and corrected missing JWT lifetime checks, placeholder-secret acceptance,
+unsupported timestamp inputs, and an unhandled idle PostgreSQL connection error.
+Refactoring then moved admin guards next to their handlers while the permission
+tests stayed green. These concrete feedback loops helped improve the design and
+exposed defects that a happy-path demo would have missed.
 
 Original user-visible conversation records and export instructions belong in
 `prompts/`. This section will be updated as implementation progresses. It is not

@@ -8,10 +8,21 @@ import { repositoryRoot } from '../../../../scripts/database.js';
 const context = testContext();
 function provision(email: string, password: string) {
   return new Promise<{ code: number; output: string }>((accept) => {
-    execFile(process.execPath, [resolve(repositoryRoot,'node_modules/tsx/dist/cli.mjs'), 'scripts/create-admin.ts'], {
-      cwd: repositoryRoot, timeout: 10_000,
-      env: { ...process.env, DATABASE_URL: inject('databaseUrl'), ADMIN_EMAIL: email, ADMIN_PASSWORD: password },
-    }, (error, stdout, stderr) => accept({ code: error ? 1 : 0, output: stdout + stderr }));
+    execFile(
+      process.execPath,
+      [resolve(repositoryRoot, 'node_modules/tsx/dist/cli.mjs'), 'scripts/create-admin.ts'],
+      {
+        cwd: repositoryRoot,
+        timeout: 10_000,
+        env: {
+          ...process.env,
+          DATABASE_URL: inject('databaseUrl'),
+          ADMIN_EMAIL: email,
+          ADMIN_PASSWORD: password,
+        },
+      },
+      (error, stdout, stderr) => accept({ code: error ? 1 : 0, output: stdout + stderr }),
+    );
   });
 }
 
@@ -21,7 +32,9 @@ describe('controlled administrator setup', () => {
     expect(result.code).toBe(0);
     expect(result.output).not.toContain(PASSWORD);
     expect(result.output).not.toContain('$argon2');
-    const user = (await context.db.query("SELECT email,role FROM users WHERE email='admin@example.test'")).rows[0];
+    const user = (
+      await context.db.query("SELECT email,role FROM users WHERE email='admin@example.test'")
+    ).rows[0];
     expect(user).toEqual({ email: 'admin@example.test', role: 'admin' });
     const cookie = await login(context.app, 'admin@example.test');
     const session = await request(context.app).get('/api/auth/me').set('Cookie', cookie);
@@ -37,11 +50,15 @@ describe('controlled administrator setup', () => {
 
   it('never silently promotes or resets an existing user', async () => {
     const user = await createUser(context.db);
-    const before = (await context.db.query('SELECT role,password_hash FROM users WHERE id=$1',[user.id])).rows[0];
+    const before = (
+      await context.db.query('SELECT role,password_hash FROM users WHERE id=$1', [user.id])
+    ).rows[0];
     const result = await provision(user.email, 'another valid long password');
     expect(result.code).toBe(1);
     expect(result.output).toContain('EMAIL_EXISTS');
-    const after = (await context.db.query('SELECT role,password_hash FROM users WHERE id=$1',[user.id])).rows[0];
+    const after = (
+      await context.db.query('SELECT role,password_hash FROM users WHERE id=$1', [user.id])
+    ).rows[0];
     expect(after).toEqual(before);
   });
 });

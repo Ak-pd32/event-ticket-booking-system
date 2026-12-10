@@ -10,6 +10,7 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     services:
       postgres:
         image: postgres:19
@@ -27,8 +28,10 @@ jobs:
     env:
       TEST_DATABASE_URL: postgresql://postgres:test-only@127.0.0.1:5432/event_booking_test
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
@@ -38,8 +41,13 @@ jobs:
       - run: npm run format:check
       - run: npm run test:coverage
       - run: npm run build
-      - uses: actions/upload-artifact@v4
+      - name: Write coverage to job summary
         if: always()
+        run: npm run coverage:summary
+      - uses: actions/upload-artifact@v6
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 2
         with:
           name: backend-coverage
           path: coverage/

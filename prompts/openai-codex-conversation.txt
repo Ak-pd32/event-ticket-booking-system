@@ -788,3 +788,112 @@ Okay, let's start with B0 and then develop the backend step by step. Follow this
 ===== OpenAI Codex =====
 
 I’ll start B0 by checking the repository and local tooling, then set up the requirements checklist, API contract, PostgreSQL migrations, test runner and CI. After those checks pass, I’ll move to registration with a failing test first and keep the Git and AI usage records current as we go.
+
+===== OpenAI Codex =====
+
+Node.js and Git are installed. PostgreSQL and Docker are not available, so I’ll set up an isolated PostgreSQL instance for local development and tests.
+
+The GitHub connection still cannot access the repository. I’ll continue locally while we resolve that, preserving the commit history for pushing later.
+
+===== OpenAI Codex =====
+
+Please enable the GitHub integration for Ak-pd32/event-ticket-booking-system in https://github.com/settings/installations, then confirm here so I can push the implementation commits.
+- Repository access enabled
+- Continue locally for now
+
+===== User =====
+
+<send_user_message_question_reply>
+[{"questionItemId":"[\"request_user_input_async\",\"call_ce7e622819ce4bec8e3dc93b8e23dc1f\",0]","question":"Please enable the GitHub integration for Ak-pd32/event-ticket-booking-system in https://github.com/settings/installations, then confirm here so I can push the implementation commits.","answer":"Repository access enabled"}]
+</send_user_message_question_reply>
+
+
+===== OpenAI Codex =====
+
+The local repository is initialized, and the requirements and implementation decisions are documented. Dependencies are installing now.
+
+I found why GitHub still reports no access: the connector sees no installation for your account. I’ll send the exact installation link while I continue setting up the database tests.
+
+===== OpenAI Codex =====
+
+The connector still reports no GitHub installation. Please use this exact link, select Ak-pd32, and include event-ticket-booking-system: https://github.com/apps/chatgpt-codex-connector/installations/select_target . Confirm once completed.
+- Completed the Codex connector installation
+- Continue locally; I’ll connect it later
+
+===== User =====
+
+<send_user_message_question_reply>
+[{"questionItemId":"[\"request_user_input_async\",\"call_f0d9d0fe85b940e99ff8771ab5cfbd7b\",0]","question":"The connector still reports no GitHub installation. Please use this exact link, select Ak-pd32, and include event-ticket-booking-system: https://github.com/apps/chatgpt-codex-connector/installations/select_target . Confirm once completed.","answer":"Completed the Codex connector installation"}]
+</send_user_message_question_reply>
+
+
+===== OpenAI Codex =====
+
+Repository access is now confirmed, including write permissions. The first foundation tests are written; I’m getting them to run against real PostgreSQL before recording the Red–Green cycle. The initial run hit a test-runner path error, which I’ve corrected. That setup failure won’t count as a TDD “red” result.
+
+===== OpenAI Codex =====
+
+B0 now passes all 11 foundation tests, covering real PostgreSQL persistence, migration repeatability, health/readiness responses and the required OpenAPI endpoints.
+
+Next I’ll complete the registration and login tests. Pushing the local Git history also needs a one-time Git Credential Manager sign-in; the connector’s write access does not authenticate local Git.
+
+===== OpenAI Codex =====
+
+To let local Git push the real commit history, open https://github.com/login/device, enter code [REDACTED ONE-TIME DEVICE CODE], sign in as Ak-pd32 and authorize Git Credential Manager. Please confirm when finished.
+- Git sign-in completed
+- Continue locally for now
+
+===== OpenAI Codex =====
+
+Authentication is working, and all 39 tests pass across B0 and B1. They cover password hashing, login cookies, expired/tampered tokens, protected routes and admin restrictions.
+
+I’m moving to event management next. I’ll write tests for event fields, duplicate codes, metadata updates, deletion and seat additions before implementing those operations.
+
+===== User =====
+
+<send_user_message_question_reply>
+[{"questionItemId":"[\"request_user_input_async\",\"call_55b16b3f3bc7421b97da91a6484278d6\",0]","question":"To let local Git push the real commit history, open https://github.com/login/device, enter code [REDACTED ONE-TIME DEVICE CODE], sign in as Ak-pd32 and authorize Git Credential Manager. Please confirm when finished.","answer":"Git sign-in completed"}]
+</send_user_message_question_reply>
+
+
+===== OpenAI Codex =====
+
+The B0–B2 commits are now pushed to your private repository with their original Red–Green history. Event management passes all 33 tests.
+
+Next is discovery and search: upcoming-event selection, each required filter, combined filters, boundary values and literal searches containing `%` or `_`.
+
+===== OpenAI Codex =====
+
+Discovery is complete. The full local gate passes with 96 tests, plus type checking, linting, formatting and a production build. GitHub Actions has also passed those checks for the previous push; it is finishing the remaining job steps.
+
+I’m moving to booking next, with tests for exact totals, time cutoffs and rollback if the booking write fails.
+
+===== OpenAI Codex =====
+
+Booking and cancellation pass their acceptance tests, including rollback when a database write fails. Historical prices remain unchanged, and cancellation restores seats once.
+
+Next I’ll verify concurrent requests: competing for the last seat, repeated cancellation, overlapping admin changes and requests that reach the event start time while waiting for a database lock.
+
+===== OpenAI Codex =====
+
+All 10 coordinated concurrency tests pass, including the start-time checks after waiting for a lock. Those tests verified the transaction behavior already implemented; they did not need an artificial failing stage.
+
+The security review found two additional cases to test before fixing: signed JWTs without lifetime claims, and the example signing secret being accepted unchanged. I’m also adding the controlled admin setup command.
+
+===== OpenAI Codex =====
+
+The complete API journey passes, and every required endpoint’s response matches the OpenAPI contract.
+
+The final boundary review found two timestamp cases that needed correction: an excessive offset caused a database error, and a year-9999 input could serialize into year 10000. Both now return validation errors. I’m finishing coverage, startup verification and the documentation before the final push.
+
+===== OpenAI Codex =====
+
+The full backend suite passes: **166 tests**, with **98.31% line coverage** and **92.5% branch coverage** for the measured API source. Type checking, linting, formatting and the production build also pass.
+
+I’ll now check the documented local startup and restart flow, update the requirement checklist and test report, and push the final backend revision. The frontend remains the next milestone.
+
+===== OpenAI Codex =====
+
+The documented startup, admin setup and restart checks passed, including persisted login data. Shutdown exposed an unhandled idle PostgreSQL connection error; I’ll add a regression test and fix it before finishing.
+
+The first CI run passed the application checks, then failed while finalizing the coverage artifact upload. I’ll add coverage to the job summary and make that upload optional and time-limited. Tests, type checking, linting, formatting and builds will remain required.

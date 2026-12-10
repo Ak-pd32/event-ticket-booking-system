@@ -24,7 +24,9 @@ export async function queuedOnEvent(
       );
       if (result.rows[0]!.waiting >= operations.length) break;
       if (performance.now() > deadline) {
-        throw new Error(`Expected ${operations.length} real database lock waiters; observed ${result.rows[0]!.waiting}.`);
+        throw new Error(
+          `Expected ${operations.length} real database lock waiters; observed ${result.rows[0]!.waiting}.`,
+        );
       }
       // Poll an observed database condition; this is synchronization, not a guessed race delay.
       await delay(10);

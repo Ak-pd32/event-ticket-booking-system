@@ -6,7 +6,9 @@ describe('database connection lifecycle', () => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     const pool = createPool('postgresql://example:private-password@127.0.0.1:1/unused');
     try {
-      expect(() => pool.emit('error', new Error('connection lost with private-password'))).not.toThrow();
+      expect(() =>
+        pool.emit('error', new Error('connection lost with private-password')),
+      ).not.toThrow();
       expect(log).toHaveBeenCalled();
       expect(JSON.stringify(log.mock.calls)).not.toContain('private-password');
     } finally {

@@ -1,0 +1,41 @@
+
+> event-ticket-booking-system@0.1.0 test:coverage
+> vitest run --coverage
+
+
+ RUN  v5.1.2 C:/Users/Akash/Documents/Codex/2026-12-10/he/outputs/event-ticket-booking-system
+      Coverage enabled with v8
+
+
+ Test Files  13 passed (13)
+      Tests  166 passed (166)
+   Start at  01:09:44
+   Duration  44.10s (tests 70%, import 29%, worker 1%, transform 1%)
+
+    Isolate  13 workers spawned · ~198ms startup each (spawn + environment, per file)
+             at least ~2.38s faster with isolate: false — reuses workers across files instead of one per file
+
+ % Coverage report from v8
+----------------|---------|----------|---------|---------|-------------------
+File            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------------|---------|----------|---------|---------|-------------------
+All files       |   97.76 |     92.5 |   98.85 |   98.31 |                   
+ src            |   96.77 |       80 |   83.33 |   96.66 |                   
+  app.ts        |   96.77 |       80 |   83.33 |   96.66 | 22                
+ src/auth       |   98.46 |    92.85 |     100 |   98.41 |                   
+  repository.ts |    90.9 |       50 |     100 |    90.9 | 28                
+ src/bookings   |   95.58 |    86.36 |     100 |   98.46 |                   
+  repository.ts |   91.66 |       75 |     100 |     100 | 51,79             
+  service.ts    |   96.77 |    91.66 |     100 |   96.77 | 21                
+ src/shared     |      96 |    89.74 |     100 |      96 |                   
+  config.ts     |      80 |    84.61 |     100 |      80 | 13,19             
+  errors.ts     |     100 |     90.9 |     100 |     100 | 25                
+  validation.ts |     100 |     92.3 |     100 |     100 | 9                 
+----------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 97.76% ( 306/313 )
+Branches     : 92.5% ( 111/120 )
+Functions    : 98.85% ( 86/87 )
+Lines        : 98.31% ( 292/297 )
+================================================================================

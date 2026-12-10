@@ -6,6 +6,10 @@ exercise real routing, validation, security, services and PostgreSQL together.
 Unit tests isolate nontrivial money/time rules. Repository and transaction tests
 use real PostgreSQL; concurrency tests use separate database connections.
 
+B0-B6 are complete for the backend. The final backend gate has 168 passing tests;
+the frontend, complete browser journeys, screenshots and final submission remain
+pending. See `test-report.md` for measured coverage and verification scope.
+
 | Stage | Work                                                               | Gate                                                             |
 | ----- | ------------------------------------------------------------------ | ---------------------------------------------------------------- |
 | B0    | Contracts, requirements, migrations, runner, CI, evidence workflow | Fresh schema, real DB, health/readiness and contract checks      |

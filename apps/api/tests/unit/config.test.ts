@@ -18,8 +18,13 @@ describe('configuration and exact money safeguards', () => {
     expect(() => loadConfig()).toThrow(/HTTPS/);
   });
 
-  it.each([['0', 0n], ['0.01', 1n], ['100.1', 10010n], ['1000000.00', 100000000n]] as const)(
-    'parses decimal %s exactly', (value, expected) => expect(priceSchema.parse(value)).toBe(expected),
+  it.each([
+    ['0', 0n],
+    ['0.01', 1n],
+    ['100.1', 10010n],
+    ['1000000.00', 100000000n],
+  ] as const)('parses decimal %s exactly', (value, expected) =>
+    expect(priceSchema.parse(value)).toBe(expected),
   );
 
   it('serializes totals beyond the floating-point safe-integer range exactly', () => {
