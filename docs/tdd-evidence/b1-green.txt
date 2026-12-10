@@ -1,0 +1,19 @@
+
+> event-ticket-booking-system@0.1.0 test
+> vitest run apps/api/tests/integration/auth.test.ts apps/api/tests/integration/authorization.test.ts apps/api/tests/integration/foundation.test.ts
+
+
+ RUN  v5.1.2 C:/Users/Akash/Documents/Codex/2026-12-10/he/outputs/event-ticket-booking-system
+
+(node:12520) [WRN_ERL_DEPRECATED_DEFAULT_EXPORT] DeprecationWarning: The default export of express-rate-limit is deprecated and will be removed in the next major version. Use the named export instead: import { rateLimit } from 'express-rate-limit'. See https://express-rate-limit.github.io/WRN_ERL_DEPRECATED_DEFAULT_EXPORT/ for more information.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:8764) [WRN_ERL_DEPRECATED_DEFAULT_EXPORT] DeprecationWarning: The default export of express-rate-limit is deprecated and will be removed in the next major version. Use the named export instead: import { rateLimit } from 'express-rate-limit'. See https://express-rate-limit.github.io/WRN_ERL_DEPRECATED_DEFAULT_EXPORT/ for more information.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:24464) [WRN_ERL_DEPRECATED_DEFAULT_EXPORT] DeprecationWarning: The default export of express-rate-limit is deprecated and will be removed in the next major version. Use the named export instead: import { rateLimit } from 'express-rate-limit'. See https://express-rate-limit.github.io/WRN_ERL_DEPRECATED_DEFAULT_EXPORT/ for more information.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  3 passed (3)
+      Tests  39 passed (39)
+   Start at  00:40:37
+   Duration  10.12s (tests 56%, import 40%, transform 4%)
+

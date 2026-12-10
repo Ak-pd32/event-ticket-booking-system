@@ -6,7 +6,8 @@ HTML5 and Tailwind CSS. Backend and frontend completion are tracked separately.
 
 ## Current status
 
-B0 foundation is in progress. Application features are not implemented yet.
+B0 foundation and B1 authentication are implemented and verified (39 passing tests).
+Event and booking features, and the frontend, remain in progress.
 See [requirements](docs/requirements.md), [decisions](docs/decisions.md), and the
 [execution plan](docs/execution-plan.md).
 

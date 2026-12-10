@@ -11,6 +11,10 @@ export const PASSWORD = 'correct horse battery staple';
 export const NOW = new Date('2030-01-01T00:00:00Z');
 export const JWT_SECRET = 'test-only-signing-key-at-least-thirty-two-characters';
 
+export function foundationApp({ db }: { db: Pool }) {
+  return createApp({ db, config: { jwtSecret: JWT_SECRET, appOrigin: ORIGIN, production: false } });
+}
+
 export function testContext() {
   let db: Pool;
   let app: Express;
@@ -21,7 +25,11 @@ export function testContext() {
   beforeEach(async () => {
     await db.query('TRUNCATE bookings, events, users CASCADE');
     currentTime = NOW;
-    app = createApp({ db });
+    app = createApp({
+      db,
+      config: { jwtSecret: JWT_SECRET, appOrigin: ORIGIN, production: false },
+      clock: () => currentTime,
+    });
   });
   afterAll(async () => db.end());
   return {

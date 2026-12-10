@@ -1,17 +1,25 @@
 import express from 'express';
 import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
 import type { Pool } from 'pg';
+import { authRoutes } from './auth/routes.js';
+import { authService } from './auth/service.js';
+import { userRepository } from './auth/repository.js';
+import type { AppConfig } from './shared/config.js';
 import { AppError, errorHandler } from './shared/errors.js';
 
 export interface AppDependencies {
   db: Pool;
+  config: AppConfig;
+  clock?: () => Date;
 }
 
-export function createApp({ db }: AppDependencies) {
+export function createApp({ db, config, clock = () => new Date() }: AppDependencies) {
   const app = express();
   app.disable('x-powered-by');
   app.use(helmet());
   app.use(express.json({ limit: '16kb' }));
+  app.use(cookieParser());
   app.get('/api/health', (_req, res) => res.json({ data: { status: 'ok' } }));
   app.get('/api/ready', async (_req, res) => {
     try {
@@ -23,6 +31,23 @@ export function createApp({ db }: AppDependencies) {
       });
     }
   });
+  app.use('/api', (req, _res, next) => {
+    if (
+      !['GET', 'HEAD', 'OPTIONS'].includes(req.method) &&
+      req.get('Origin') !== config.appOrigin
+    ) {
+      throw new AppError(403, 'ORIGIN_FORBIDDEN', 'Request origin is not allowed.');
+    }
+    next();
+  });
+  const auth = authRoutes(authService(userRepository(db), config, clock), config);
+  app.use('/api/auth', auth.router);
+  app.use('/api/events', auth.requireUser);
+  app.use('/api/bookings', auth.requireUser);
+  app.post('/api/events', auth.requireAdmin);
+  app.put('/api/events/:id', auth.requireAdmin);
+  app.delete('/api/events/:id', auth.requireAdmin);
+  app.post('/api/events/:id/add-seats', auth.requireAdmin);
   app.use(() => {
     throw new AppError(404, 'NOT_FOUND', 'Resource not found.');
   });

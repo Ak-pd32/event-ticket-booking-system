@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import SwaggerParser from '@apidevtools/swagger-parser';
 import request from 'supertest';
 import type { Pool } from 'pg';
-import { createApp } from '../../src/app.js';
+import { foundationApp as createApp } from '../helpers.js';
 import { createPool } from '../../src/shared/database.js';
 import { assertTestDatabase, migrate, repositoryRoot } from '../../../../scripts/database.js';
 

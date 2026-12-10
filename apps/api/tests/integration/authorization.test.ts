@@ -27,11 +27,8 @@ describe('B1 authorization', () => {
     async (method, path) => {
       const user = await createUser(context.db);
       const cookie = await login(context.app, user.email);
-      const response = await request(context.app)
-        [method](path)
-        .set('Origin', ORIGIN)
-        .set('Cookie', cookie)
-        .send({});
+      const action = request(context.app)[method](path);
+      const response = await action.set('Origin', ORIGIN).set('Cookie', cookie).send({});
       expect(response.status).toBe(403);
     },
   );

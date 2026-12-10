@@ -58,11 +58,10 @@ describe('B1 authentication', () => {
       .send({ email: user.email.toUpperCase(), password: PASSWORD });
     expect(response.status).toBe(200);
     expect(response.body).toEqual({ data: user });
-    expect(response.headers['set-cookie'][0]).toMatch(/HttpOnly/);
-    expect(response.headers['set-cookie'][0]).toMatch(/SameSite=Lax/);
-    const me = await request(context.app)
-      .get('/api/auth/me')
-      .set('Cookie', response.headers['set-cookie']);
+    const cookies = response.headers['set-cookie'] as unknown as string[];
+    expect(cookies[0]).toMatch(/HttpOnly/);
+    expect(cookies[0]).toMatch(/SameSite=Lax/);
+    const me = await request(context.app).get('/api/auth/me').set('Cookie', cookies);
     expect(me.status).toBe(200);
     expect(me.body).toEqual({ data: user });
   });
@@ -116,8 +115,9 @@ describe('B1 authentication', () => {
   it('clears the session cookie on logout', async () => {
     const response = await request(context.app).post('/api/auth/logout').set('Origin', ORIGIN);
     expect(response.status).toBe(204);
-    expect(response.headers['set-cookie'][0]).toMatch(/event_session=;/);
-    expect(response.headers['set-cookie'][0]).toMatch(/Expires=Thu, 01 Jan 1970/);
+    const cookies = response.headers['set-cookie'] as unknown as string[];
+    expect(cookies[0]).toMatch(/event_session=;/);
+    expect(cookies[0]).toMatch(/Expires=Thu, 01 Jan 1970/);
   });
 
   it.each([undefined, 'https://attacker.example'])('rejects mutation origin %s', async (origin) => {
