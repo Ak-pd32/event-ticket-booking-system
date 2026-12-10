@@ -1,0 +1,58 @@
+
+> event-ticket-booking-system@0.1.0 test
+> vitest run apps/api/tests/integration/validation-boundaries.test.ts
+
+
+ RUN  v5.1.2 C:/Users/Akash/Documents/Codex/2026-12-10/he/outputs/event-ticket-booking-system
+
+ ❯ apps/api/tests/integration/validation-boundaries.test.ts (10 tests | 2 failed) 1008ms
+   ❯ B6 input contract boundaries (10)
+     × rejects unsupported timestamp 2030-01-01T00:00:00+23:00 at the HTTP boundary 85ms
+     × rejects unsupported timestamp 9999-12-31T23:59:59-14:00 at the HTTP boundary 230ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/api/tests/integration/validation-boundaries.test.ts > B6 input contract boundaries > rejects unsupported timestamp 2030-01-01T00:00:00+23:00 at the HTTP boundary
+AssertionError: expected 500 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 500
+
+ ❯ apps/api/tests/integration/validation-boundaries.test.ts:22:31
+     20|       const response = await request(context.app).post('/api/events')
+     21|         .set('Origin', ORIGIN).set('Cookie', admin).send({ ...EVENT, s…
+     22|       expect(response.status).toBe(400);
+       |                               ^
+     23|       expect((await context.db.query('SELECT count(*) FROM events')).r…
+     24|     },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  apps/api/tests/integration/validation-boundaries.test.ts > B6 input contract boundaries > rejects unsupported timestamp 9999-12-31T23:59:59-14:00 at the HTTP boundary
+AssertionError: expected 201 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 201
+
+ ❯ apps/api/tests/integration/validation-boundaries.test.ts:22:31
+     20|       const response = await request(context.app).post('/api/events')
+     21|         .set('Origin', ORIGIN).set('Cookie', admin).send({ ...EVENT, s…
+     22|       expect(response.status).toBe(400);
+       |                               ^
+     23|       expect((await context.db.query('SELECT count(*) FROM events')).r…
+     24|     },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  01:06:34
+   Duration  7.85s (tests 62%, import 30%, transform 8%)
+
