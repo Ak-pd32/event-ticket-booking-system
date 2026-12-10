@@ -1,0 +1,5 @@
+Local startup: readiness, registration, cookie login, session restoration and --local administrator provisioning passed.
+Restart: the original user ID and password login persisted across API/PostgreSQL shutdown and startup.
+Cleanup: exactly the two disposable test accounts were removed; no event or booking records were created.
+Shutdown regression: verified readiness with an idle application pool before controlled shutdown.
+Shutdown regression passed: the idle connection error was handled with a sanitized message and no uncaught exception or connection-object dump.
