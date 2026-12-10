@@ -1,0 +1,1610 @@
+{
+  'openapi': '3.0.3',
+  'info':
+    {
+      'title': 'Event Ticket Booking API',
+      'version': '0.1.0',
+      'description': 'Assessment contract. All event and booking endpoints are protected. Session/logout and health endpoints are supporting additions. No endpoint is considered implemented merely because it is documented.',
+    },
+  'servers': [{ 'url': 'http://localhost:3000' }],
+  'paths':
+    {
+      '/api/auth/register':
+        {
+          'post':
+            {
+              'operationId': 'register',
+              'summary': 'register',
+              'security': [],
+              'responses':
+                {
+                  '201':
+                    {
+                      'description': 'Successful operation',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                {
+                                  'type': 'object',
+                                  'additionalProperties': false,
+                                  'properties': { 'data': { '$ref': '#/components/schemas/User' } },
+                                  'required': ['data'],
+                                },
+                            },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '500':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'requestBody':
+                {
+                  'required': true,
+                  'content':
+                    {
+                      'application/json': { 'schema': { '$ref': '#/components/schemas/Register' } },
+                    },
+                },
+              'parameters':
+                [
+                  {
+                    'name': 'Origin',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'example': 'http://localhost:5173' },
+                    'description': 'Must equal APP_ORIGIN. Required for cookie-authenticated mutations and auth forms.',
+                  },
+                ],
+            },
+        },
+      '/api/auth/login':
+        {
+          'post':
+            {
+              'operationId': 'login',
+              'summary': 'login',
+              'security': [],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Successful operation',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                {
+                                  'type': 'object',
+                                  'additionalProperties': false,
+                                  'properties': { 'data': { '$ref': '#/components/schemas/User' } },
+                                  'required': ['data'],
+                                },
+                            },
+                        },
+                      'headers':
+                        {
+                          'Set-Cookie':
+                            {
+                              'description': 'HttpOnly JWT session cookie',
+                              'schema': { 'type': 'string' },
+                            },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '500':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'requestBody':
+                {
+                  'required': true,
+                  'content':
+                    { 'application/json': { 'schema': { '$ref': '#/components/schemas/Login' } } },
+                },
+              'parameters':
+                [
+                  {
+                    'name': 'Origin',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'example': 'http://localhost:5173' },
+                    'description': 'Must equal APP_ORIGIN. Required for cookie-authenticated mutations and auth forms.',
+                  },
+                ],
+            },
+        },
+      '/api/auth/me':
+        {
+          'get':
+            {
+              'operationId': 'currentUser',
+              'summary': 'current User',
+              'security': [{ 'session': [] }],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Successful operation',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                {
+                                  'type': 'object',
+                                  'additionalProperties': false,
+                                  'properties': { 'data': { '$ref': '#/components/schemas/User' } },
+                                  'required': ['data'],
+                                },
+                            },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '500':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+            },
+        },
+      '/api/auth/logout':
+        {
+          'post':
+            {
+              'operationId': 'logout',
+              'summary': 'logout',
+              'security': [],
+              'responses':
+                {
+                  '204': { 'description': 'Completed; no response body' },
+                  '400':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '500':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'parameters':
+                [
+                  {
+                    'name': 'Origin',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'example': 'http://localhost:5173' },
+                    'description': 'Must equal APP_ORIGIN. Required for cookie-authenticated mutations and auth forms.',
+                  },
+                ],
+            },
+        },
+      '/api/events':
+        {
+          'post':
+            {
+              'operationId': 'createEvent',
+              'summary': 'create Event',
+              'security': [{ 'session': [] }],
+              'responses':
+                {
+                  '201':
+                    {
+                      'description': 'Successful operation',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                {
+                                  'type': 'object',
+                                  'additionalProperties': false,
+                                  'properties':
+                                    { 'data': { '$ref': '#/components/schemas/Event' } },
+                                  'required': ['data'],
+                                },
+                            },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '500':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'requestBody':
+                {
+                  'required': true,
+                  'content':
+                    {
+                      'application/json':
+                        { 'schema': { '$ref': '#/components/schemas/CreateEvent' } },
+                    },
+                },
+              'parameters':
+                [
+                  {
+                    'name': 'Origin',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'example': 'http://localhost:5173' },
+                    'description': 'Must equal APP_ORIGIN. Required for cookie-authenticated mutations and auth forms.',
+                  },
+                ],
+              'description': 'Administrator only.',
+            },
+          'get':
+            {
+              'operationId': 'listEvents',
+              'summary': 'list Events',
+              'security': [{ 'session': [] }],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Successful operation',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                {
+                                  'type': 'object',
+                                  'additionalProperties': false,
+                                  'properties':
+                                    {
+                                      'data':
+                                        {
+                                          'type': 'array',
+                                          'items': { '$ref': '#/components/schemas/Event' },
+                                        },
+                                    },
+                                  'required': ['data'],
+                                },
+                            },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '500':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+            },
+        },
+      '/api/events/search':
+        {
+          'get':
+            {
+              'operationId': 'searchEvents',
+              'summary': 'search Events',
+              'security': [{ 'session': [] }],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Successful operation',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                {
+                                  'type': 'object',
+                                  'additionalProperties': false,
+                                  'properties':
+                                    {
+                                      'data':
+                                        {
+                                          'type': 'array',
+                                          'items': { '$ref': '#/components/schemas/Event' },
+                                        },
+                                    },
+                                  'required': ['data'],
+                                },
+                            },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '500':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'parameters':
+                [
+                  {
+                    'name': 'name',
+                    'in': 'query',
+                    'schema': { 'type': 'string', 'minLength': 1, 'maxLength': 300 },
+                    'description': 'Filters combine using AND',
+                  },
+                  {
+                    'name': 'venue',
+                    'in': 'query',
+                    'schema': { 'type': 'string', 'minLength': 1, 'maxLength': 300 },
+                    'description': 'Filters combine using AND',
+                  },
+                  {
+                    'name': 'category',
+                    'in': 'query',
+                    'schema': { 'type': 'string', 'minLength': 1, 'maxLength': 300 },
+                    'description': 'Filters combine using AND',
+                  },
+                  {
+                    'name': 'dateFrom',
+                    'in': 'query',
+                    'schema': { 'type': 'string', 'format': 'date-time' },
+                    'description': 'Filters combine using AND',
+                  },
+                  {
+                    'name': 'dateTo',
+                    'in': 'query',
+                    'schema': { 'type': 'string', 'format': 'date-time' },
+                    'description': 'Exclusive upper boundary',
+                  },
+                  {
+                    'name': 'minPrice',
+                    'in': 'query',
+                    'schema':
+                      {
+                        'type': 'string',
+                        'pattern': "^(0|[1-9][0-9]{0,6})(\\.[0-9]{1,2})?$",
+                        'description': 'Decimal money; maximum 1000000.00. Responses have exactly two decimals.',
+                      },
+                    'description': 'Filters combine using AND',
+                  },
+                  {
+                    'name': 'maxPrice',
+                    'in': 'query',
+                    'schema':
+                      {
+                        'type': 'string',
+                        'pattern': "^(0|[1-9][0-9]{0,6})(\\.[0-9]{1,2})?$",
+                        'description': 'Decimal money; maximum 1000000.00. Responses have exactly two decimals.',
+                      },
+                    'description': 'Filters combine using AND',
+                  },
+                ],
+            },
+        },
+      '/api/events/{id}':
+        {
+          'put':
+            {
+              'operationId': 'updateEvent',
+              'summary': 'update Event',
+              'security': [{ 'session': [] }],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Successful operation',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                {
+                                  'type': 'object',
+                                  'additionalProperties': false,
+                                  'properties':
+                                    { 'data': { '$ref': '#/components/schemas/Event' } },
+                                  'required': ['data'],
+                                },
+                            },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '500':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'requestBody':
+                {
+                  'required': true,
+                  'content':
+                    {
+                      'application/json':
+                        { 'schema': { '$ref': '#/components/schemas/UpdateEvent' } },
+                    },
+                },
+              'parameters':
+                [
+                  {
+                    'name': 'id',
+                    'in': 'path',
+                    'required': true,
+                    'schema': { 'type': 'string', 'format': 'uuid' },
+                  },
+                  {
+                    'name': 'Origin',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'example': 'http://localhost:5173' },
+                    'description': 'Must equal APP_ORIGIN. Required for cookie-authenticated mutations and auth forms.',
+                  },
+                ],
+              'description': 'Administrator only.',
+            },
+          'delete':
+            {
+              'operationId': 'deleteEvent',
+              'summary': 'delete Event',
+              'security': [{ 'session': [] }],
+              'responses':
+                {
+                  '204': { 'description': 'Completed; no response body' },
+                  '400':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '500':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'parameters':
+                [
+                  {
+                    'name': 'id',
+                    'in': 'path',
+                    'required': true,
+                    'schema': { 'type': 'string', 'format': 'uuid' },
+                  },
+                  {
+                    'name': 'Origin',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'example': 'http://localhost:5173' },
+                    'description': 'Must equal APP_ORIGIN. Required for cookie-authenticated mutations and auth forms.',
+                  },
+                ],
+              'description': 'Administrator only.',
+            },
+        },
+      '/api/events/{id}/book':
+        {
+          'post':
+            {
+              'operationId': 'bookTickets',
+              'summary': 'book Tickets',
+              'security': [{ 'session': [] }],
+              'responses':
+                {
+                  '201':
+                    {
+                      'description': 'Successful operation',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                {
+                                  'type': 'object',
+                                  'additionalProperties': false,
+                                  'properties':
+                                    { 'data': { '$ref': '#/components/schemas/Booking' } },
+                                  'required': ['data'],
+                                },
+                            },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '500':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'requestBody':
+                {
+                  'required': true,
+                  'content':
+                    {
+                      'application/json': { 'schema': { '$ref': '#/components/schemas/Tickets' } },
+                    },
+                },
+              'parameters':
+                [
+                  {
+                    'name': 'id',
+                    'in': 'path',
+                    'required': true,
+                    'schema': { 'type': 'string', 'format': 'uuid' },
+                  },
+                  {
+                    'name': 'Origin',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'example': 'http://localhost:5173' },
+                    'description': 'Must equal APP_ORIGIN. Required for cookie-authenticated mutations and auth forms.',
+                  },
+                ],
+            },
+        },
+      '/api/events/{id}/add-seats':
+        {
+          'post':
+            {
+              'operationId': 'addSeats',
+              'summary': 'add Seats',
+              'security': [{ 'session': [] }],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Successful operation',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                {
+                                  'type': 'object',
+                                  'additionalProperties': false,
+                                  'properties':
+                                    { 'data': { '$ref': '#/components/schemas/Event' } },
+                                  'required': ['data'],
+                                },
+                            },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '500':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'requestBody':
+                {
+                  'required': true,
+                  'content':
+                    { 'application/json': { 'schema': { '$ref': '#/components/schemas/Seats' } } },
+                },
+              'parameters':
+                [
+                  {
+                    'name': 'id',
+                    'in': 'path',
+                    'required': true,
+                    'schema': { 'type': 'string', 'format': 'uuid' },
+                  },
+                  {
+                    'name': 'Origin',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'example': 'http://localhost:5173' },
+                    'description': 'Must equal APP_ORIGIN. Required for cookie-authenticated mutations and auth forms.',
+                  },
+                ],
+              'description': 'Administrator only.',
+            },
+        },
+      '/api/bookings/me':
+        {
+          'get':
+            {
+              'operationId': 'listMyBookings',
+              'summary': 'list My Bookings',
+              'security': [{ 'session': [] }],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Successful operation',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                {
+                                  'type': 'object',
+                                  'additionalProperties': false,
+                                  'properties':
+                                    {
+                                      'data':
+                                        {
+                                          'type': 'array',
+                                          'items': { '$ref': '#/components/schemas/Booking' },
+                                        },
+                                    },
+                                  'required': ['data'],
+                                },
+                            },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '500':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+            },
+        },
+      '/api/bookings/{id}/cancel':
+        {
+          'post':
+            {
+              'operationId': 'cancelBooking',
+              'summary': 'cancel Booking',
+              'security': [{ 'session': [] }],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Successful operation',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                {
+                                  'type': 'object',
+                                  'additionalProperties': false,
+                                  'properties':
+                                    { 'data': { '$ref': '#/components/schemas/Booking' } },
+                                  'required': ['data'],
+                                },
+                            },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '500':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'parameters':
+                [
+                  {
+                    'name': 'id',
+                    'in': 'path',
+                    'required': true,
+                    'schema': { 'type': 'string', 'format': 'uuid' },
+                  },
+                  {
+                    'name': 'Origin',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'example': 'http://localhost:5173' },
+                    'description': 'Must equal APP_ORIGIN. Required for cookie-authenticated mutations and auth forms.',
+                  },
+                ],
+              'description': 'Booking owner only, while confirmed and strictly before the event starts.',
+            },
+        },
+      '/api/health':
+        {
+          'get':
+            {
+              'operationId': 'health',
+              'security': [],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Process health',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                {
+                                  'type': 'object',
+                                  'additionalProperties': false,
+                                  'properties':
+                                    {
+                                      'data':
+                                        {
+                                          'type': 'object',
+                                          'additionalProperties': false,
+                                          'properties':
+                                            { 'status': { 'type': 'string', 'enum': ['ok'] } },
+                                          'required': ['status'],
+                                        },
+                                    },
+                                  'required': ['data'],
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+        },
+      '/api/ready':
+        {
+          'get':
+            {
+              'operationId': 'ready',
+              'security': [],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Process health',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                {
+                                  'type': 'object',
+                                  'additionalProperties': false,
+                                  'properties':
+                                    {
+                                      'data':
+                                        {
+                                          'type': 'object',
+                                          'additionalProperties': false,
+                                          'properties':
+                                            { 'status': { 'type': 'string', 'enum': ['ready'] } },
+                                          'required': ['status'],
+                                        },
+                                    },
+                                  'required': ['data'],
+                                },
+                            },
+                        },
+                    },
+                  '503':
+                    {
+                      'description': 'Validation, authentication, permission, state conflict or unexpected error',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+            },
+        },
+    },
+  'components':
+    {
+      'securitySchemes':
+        { 'session': { 'type': 'apiKey', 'in': 'cookie', 'name': 'event_session' } },
+      'schemas':
+        {
+          'Error':
+            {
+              'type': 'object',
+              'additionalProperties': false,
+              'properties':
+                {
+                  'error':
+                    {
+                      'type': 'object',
+                      'additionalProperties': false,
+                      'properties':
+                        {
+                          'code': { 'type': 'string', 'minLength': 1, 'maxLength': 80 },
+                          'message': { 'type': 'string', 'minLength': 1, 'maxLength': 500 },
+                        },
+                      'required': ['code', 'message'],
+                    },
+                },
+              'required': ['error'],
+            },
+          'User':
+            {
+              'type': 'object',
+              'additionalProperties': false,
+              'properties':
+                {
+                  'id': { 'type': 'string', 'format': 'uuid' },
+                  'email': { 'type': 'string', 'format': 'email' },
+                  'role': { 'type': 'string', 'enum': ['user', 'admin'] },
+                },
+              'required': ['id', 'email', 'role'],
+            },
+          'Register':
+            {
+              'type': 'object',
+              'additionalProperties': false,
+              'properties':
+                {
+                  'email': { 'type': 'string', 'format': 'email', 'maxLength': 254 },
+                  'password': { 'type': 'string', 'minLength': 15, 'maxLength': 128 },
+                },
+              'required': ['email', 'password'],
+            },
+          'Login':
+            {
+              'type': 'object',
+              'additionalProperties': false,
+              'properties':
+                {
+                  'email': { 'type': 'string', 'format': 'email', 'maxLength': 254 },
+                  'password': { 'type': 'string', 'minLength': 1, 'maxLength': 128 },
+                },
+              'required': ['email', 'password'],
+            },
+          'CreateEvent':
+            {
+              'type': 'object',
+              'additionalProperties': false,
+              'properties':
+                {
+                  'eventCode': { 'type': 'string', 'minLength': 1, 'maxLength': 50 },
+                  'name': { 'type': 'string', 'minLength': 1, 'maxLength': 200 },
+                  'venue': { 'type': 'string', 'minLength': 1, 'maxLength': 300 },
+                  'category': { 'type': 'string', 'minLength': 1, 'maxLength': 100 },
+                  'startsAt': { 'type': 'string', 'format': 'date-time' },
+                  'ticketPrice':
+                    {
+                      'type': 'string',
+                      'pattern': "^(0|[1-9][0-9]{0,6})(\\.[0-9]{1,2})?$",
+                      'description': 'Decimal money; maximum 1000000.00. Responses have exactly two decimals.',
+                    },
+                  'seatsAvailable': { 'type': 'integer', 'minimum': 0, 'maximum': 2147483647 },
+                },
+              'required':
+                [
+                  'eventCode',
+                  'name',
+                  'venue',
+                  'category',
+                  'startsAt',
+                  'ticketPrice',
+                  'seatsAvailable',
+                ],
+            },
+          'UpdateEvent':
+            {
+              'type': 'object',
+              'additionalProperties': false,
+              'properties':
+                {
+                  'eventCode': { 'type': 'string', 'minLength': 1, 'maxLength': 50 },
+                  'name': { 'type': 'string', 'minLength': 1, 'maxLength': 200 },
+                  'venue': { 'type': 'string', 'minLength': 1, 'maxLength': 300 },
+                  'category': { 'type': 'string', 'minLength': 1, 'maxLength': 100 },
+                  'startsAt': { 'type': 'string', 'format': 'date-time' },
+                  'ticketPrice':
+                    {
+                      'type': 'string',
+                      'pattern': "^(0|[1-9][0-9]{0,6})(\\.[0-9]{1,2})?$",
+                      'description': 'Decimal money; maximum 1000000.00. Responses have exactly two decimals.',
+                    },
+                },
+              'required': ['eventCode', 'name', 'venue', 'category', 'startsAt', 'ticketPrice'],
+            },
+          'Event':
+            {
+              'type': 'object',
+              'additionalProperties': false,
+              'properties':
+                {
+                  'id': { 'type': 'string', 'format': 'uuid' },
+                  'eventCode': { 'type': 'string', 'minLength': 1, 'maxLength': 50 },
+                  'name': { 'type': 'string', 'minLength': 1, 'maxLength': 200 },
+                  'venue': { 'type': 'string', 'minLength': 1, 'maxLength': 300 },
+                  'category': { 'type': 'string', 'minLength': 1, 'maxLength': 100 },
+                  'startsAt': { 'type': 'string', 'format': 'date-time' },
+                  'ticketPrice':
+                    {
+                      'type': 'string',
+                      'pattern': "^(0|[1-9][0-9]{0,6})(\\.[0-9]{1,2})?$",
+                      'description': 'Decimal money; maximum 1000000.00. Responses have exactly two decimals.',
+                    },
+                  'seatsAvailable': { 'type': 'integer', 'minimum': 0, 'maximum': 2147483647 },
+                  'totalSeats': { 'type': 'integer', 'minimum': 0, 'maximum': 2147483647 },
+                  'createdAt': { 'type': 'string', 'format': 'date-time' },
+                  'updatedAt': { 'type': 'string', 'format': 'date-time' },
+                },
+              'required':
+                [
+                  'id',
+                  'eventCode',
+                  'name',
+                  'venue',
+                  'category',
+                  'startsAt',
+                  'ticketPrice',
+                  'seatsAvailable',
+                  'totalSeats',
+                  'createdAt',
+                  'updatedAt',
+                ],
+            },
+          'BookingEvent':
+            {
+              'type': 'object',
+              'additionalProperties': false,
+              'properties':
+                {
+                  'id': { 'type': 'string', 'format': 'uuid' },
+                  'eventCode': { 'type': 'string', 'minLength': 1, 'maxLength': 50 },
+                  'name': { 'type': 'string', 'minLength': 1, 'maxLength': 200 },
+                  'venue': { 'type': 'string', 'minLength': 1, 'maxLength': 300 },
+                  'startsAt': { 'type': 'string', 'format': 'date-time' },
+                  'archived': { 'type': 'boolean' },
+                },
+              'required': ['id', 'eventCode', 'name', 'venue', 'startsAt', 'archived'],
+            },
+          'Booking':
+            {
+              'type': 'object',
+              'additionalProperties': false,
+              'properties':
+                {
+                  'id': { 'type': 'string', 'format': 'uuid' },
+                  'userId': { 'type': 'string', 'format': 'uuid' },
+                  'eventId': { 'type': 'string', 'format': 'uuid' },
+                  'tickets': { 'type': 'integer', 'minimum': 1, 'maximum': 2147483647 },
+                  'unitPrice': { 'type': 'string', 'pattern': "^[0-9]+\\.[0-9]{2}$" },
+                  'totalPrice': { 'type': 'string', 'pattern': "^[0-9]+\\.[0-9]{2}$" },
+                  'bookedAt': { 'type': 'string', 'format': 'date-time' },
+                  'status': { 'type': 'string', 'enum': ['confirmed', 'cancelled'] },
+                  'cancelledAt': { 'type': 'string', 'format': 'date-time', 'nullable': true },
+                  'event': { '$ref': '#/components/schemas/BookingEvent' },
+                },
+              'required':
+                [
+                  'id',
+                  'userId',
+                  'eventId',
+                  'tickets',
+                  'unitPrice',
+                  'totalPrice',
+                  'bookedAt',
+                  'status',
+                  'cancelledAt',
+                  'event',
+                ],
+            },
+          'Tickets':
+            {
+              'type': 'object',
+              'additionalProperties': false,
+              'properties':
+                { 'tickets': { 'type': 'integer', 'minimum': 1, 'maximum': 2147483647 } },
+              'required': ['tickets'],
+            },
+          'Seats':
+            {
+              'type': 'object',
+              'additionalProperties': false,
+              'properties': { 'seats': { 'type': 'integer', 'minimum': 1, 'maximum': 2147483647 } },
+              'required': ['seats'],
+            },
+        },
+    },
+}

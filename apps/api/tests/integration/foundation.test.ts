@@ -90,7 +90,9 @@ describe('B0 foundation', () => {
     const client = await db.connect();
     try {
       await expect(
-        client.query("INSERT INTO users (email, password_hash, role) VALUES ('x@test', 'x', 'owner')"),
+        client.query(
+          "INSERT INTO users (email, password_hash, role) VALUES ('x@test', 'x', 'owner')",
+        ),
       ).rejects.toMatchObject({ code: '23514' });
       await expect(
         client.query("INSERT INTO users (email, password_hash) VALUES ('UPPER@test', 'x')"),

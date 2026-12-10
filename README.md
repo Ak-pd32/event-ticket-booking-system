@@ -20,9 +20,20 @@ server automatically when `TEST_DATABASE_URL` is absent. They never substitute a
 in-memory database. Set `TEST_DATABASE_URL` only to a disposable database whose
 name ends in `_test`; test tables are reset between cases.
 
-The local launcher and complete operating instructions will be added during B0.
-Commands are `npm test`, `npm run test:unit`, `npm run typecheck`, `npm run lint`,
-`npm run format:check`, and `npm run build`.
+Run `npm run dev:local` to start a real PostgreSQL instance and API together.
+Its database is bound to loopback and persisted under the ignored `.local/development`
+directory. The development-only database password is not suitable for production.
+No system service or machine-wide database installation is created. Stop with Ctrl+C.
+This command generates a process-local JWT secret when none is configured, so a
+restart requires a new login. The API is at `http://127.0.0.1:3000/api/health`.
+
+Alternatively, start PostgreSQL with `docker compose up -d`, copy `.env.example` to
+`.env`, configure the database and a random JWT secret, run `npm run db:migrate`,
+then `npm run dev`. For production, set `NODE_ENV=production`, configure a stable
+secret and HTTPS, run migrations, `npm run build`, then `npm start`.
+
+Checks are `npm test`, `npm run test:unit`, `npm run typecheck`, `npm run lint`,
+`npm run format:check`, `npm run build`, and the combined `npm run check`.
 
 ## Development process
 
