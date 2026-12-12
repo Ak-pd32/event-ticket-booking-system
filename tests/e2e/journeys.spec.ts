@@ -51,7 +51,7 @@ test('customer registers, filters, books, reloads, cancels and logs out', async 
 }, info) => {
   const name = `Workshop ${randomUUID().slice(0, 8)}`;
   await createEvent(request, name);
-  // API fixture authentication is separate from the browser session.
+  // The request fixture shares cookies with this browser context; clear fixture login.
   await request.post('/api/auth/logout', { headers: { Origin: origin } });
   await page.goto('/register');
   await accessible(page);
@@ -90,7 +90,10 @@ test('customer registers, filters, books, reloads, cancels and logs out', async 
   await page.getByRole('button', { name: `Cancel ${name}`, exact: true }).click();
   await page.getByRole('button', { name: 'Confirm cancellation' }).click();
   await expect(page.getByText('Cancelled', { exact: true })).toBeVisible();
-  await page.getByRole('link', { name: 'Explore events', exact: true }).click();
+  await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name: 'Explore events', exact: true })
+    .click();
   await page.getByLabel('Event name', { exact: true }).fill(name);
   await page.getByRole('button', { name: 'Apply filters' }).click();
   await expect(page.locator('.event-card')).toHaveCount(1);

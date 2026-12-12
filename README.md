@@ -1,14 +1,17 @@
 # Event Ticket Booking System
 
 A full-stack assessment application developed through small, test-first increments.
-The backend uses TypeScript, Express and PostgreSQL. The planned SPA uses React,
-HTML5 and Tailwind CSS. Backend and frontend completion are tracked separately.
+The backend uses TypeScript, Express and PostgreSQL. The Passage SPA uses React,
+HTML5, Tailwind CSS and responsive CSS, with React Router and TanStack Query.
 
 ## Current status
 
 B0-B6 backend features are implemented and verified with 168 tests, including
 real PostgreSQL integration, coordinated concurrency and a complete API journey.
-The React frontend remains a separate, pending milestone.
+The frontend is implemented: authentication, combined event search, booking,
+history, cancellation and administrator event/inventory management. It has 27
+component/boundary tests and six real browser journeys across desktop and mobile.
+See the [screenshots](docs/screenshots/README.md) for the finished screens.
 See [requirements](docs/requirements.md), [decisions](docs/decisions.md), and the
 [execution plan](docs/execution-plan.md).
 
@@ -29,13 +32,36 @@ No system service or machine-wide database installation is created. Stop with Ct
 This command generates a process-local JWT secret when none is configured, so a
 restart requires a new login. The API is at `http://127.0.0.1:3000/api/health`.
 
+In a second terminal, run `npm run dev:web`, then open `http://localhost:5173`.
+Use that exact hostname: it matches the launcher's default `APP_ORIGIN`. Vite
+proxies `/api` to the backend; HttpOnly session cookies stay on the browser's
+origin. Register a customer account in the UI, or provision an administrator below.
+No demo accounts or events are added to the persistent development database.
+
+For a disposable, populated review app, run `npm run dev:review` and open
+`http://127.0.0.1:4173`. It creates a temporary real PostgreSQL database, six sample
+events, and a **test-only** administrator (`admin@passage.test`, password
+`a memorable browser test passphrase`). Register any customer account to try
+booking. Stop with Ctrl+C; the review database is discarded. This launcher clears
+its disposable database on startup and must never target a production database.
+
 Alternatively, start PostgreSQL with `docker compose up -d`, copy `.env.example` to
 `.env`, configure the database and a random JWT secret, run `npm run db:migrate`,
 then `npm run dev`. For production, set `NODE_ENV=production`, configure a stable
 secret and HTTPS, run migrations, `npm run build`, then `npm start`.
+Serve `apps/web/dist` through an HTTPS web server with SPA fallback to `index.html`
+and proxy `/api` to the API. Set `APP_ORIGIN` to that exact public origin. The API
+start command does not serve the SPA. Configure the single display currency with
+`VITE_CURRENCY` (default `INR`, ISO 4217 code) before building; no conversion occurs.
 
 Checks are `npm test`, `npm run test:unit`, `npm run typecheck`, `npm run lint`,
 `npm run format:check`, `npm run build`, and the combined `npm run check`.
+`npm run test:web` runs frontend behavior tests. Install a browser with
+`npx playwright install chromium`, then run `npm run test:e2e` for real browser
+journeys and accessibility checks. To use an installed Chrome in PowerShell:
+`$env:PLAYWRIGHT_CHANNEL='chrome'; npm run test:e2e`. Browser tests manage the
+disposable review server themselves. `npm run check` covers API and component
+tests; browser journeys are a separate required CI step.
 
 ## Administrator setup
 
@@ -56,11 +82,17 @@ requests from API clients. Browser cookies are HttpOnly and SameSite=Lax; produc
 requires HTTPS and Secure cookies. Logout clears the browser cookie; previously
 copied JWTs expire after 30 minutes rather than being centrally revoked.
 
-The future SPA will call relative `/api` URLs through a Vite development proxy and
+The SPA calls relative `/api` URLs through a Vite development proxy and
 a same-origin production proxy. That integration avoids cross-origin cookie handling.
 Authentication failures return 401; permission/origin failures 403; invalid inputs
 400; missing resources 404; business conflicts 409. The public health and readiness
 routes are `/api/health` and `/api/ready`.
+
+The frontend shows local times, converts inclusive date selections into the API's
+exclusive upper boundary, and formats money with exact integer arithmetic. It
+refreshes discovery/history after inventory mutations, clears user data on
+logout/session expiry, and never automatically retries a booking mutation. The
+API remains authoritative if availability or eligibility changes during a dialog.
 
 Event deletion archives the event and preserves booking history. Inventory changes
 use booking, cancellation and add-seats; metadata PUT cannot overwrite inventory.
@@ -101,6 +133,17 @@ Passing generated tests alone is not treated as proof of completeness: HTTP,
 database constraints, independent expected values, concurrency and manual review
 provide additional checks. The owner should review the implementation and be
 ready to explain these decisions in the interview.
+
+For the frontend, Codex wrote behavior tests before each feature, then the React
+implementation. Nine authentication/API tests, twelve discovery/booking/money
+tests, and six administration tests record genuine red/green runs. Browser tests
+then verified the assembled app with real PostgreSQL. They exposed a missing
+mobile sign-out label and missing dialog focus restoration; both were fixed with
+the failing browser checks retained. One ambiguous test selector was corrected
+without changing product behavior. MSW 3 also required its current option name and
+checking fetch credentials at the original fetch boundary. Scaffolding, styling
+and test infrastructure were not subjected to a test for every implementation
+line. See [frontend decisions](docs/frontend.md) and the evidence report.
 
 During this backend milestone, test-first implementation and final verification
 identified and corrected missing JWT lifetime checks, placeholder-secret acceptance,

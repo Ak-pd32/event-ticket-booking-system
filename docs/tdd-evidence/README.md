@@ -1,4 +1,4 @@
-# Backend test evidence
+# Test evidence
 
 `backend-final-check.txt` is the canonical final local gate: type checking, lint,
 formatting, all 168 tests with measured coverage, and the production build.
@@ -18,3 +18,11 @@ and the compiled production entrypoint check.
 before the two connection lifecycle tests and final route refactor. It is not
 the current coverage report. Earlier stage regression outputs are also retained
 as historical evidence. Use `docs/test-report.md` for the current scope and results.
+
+`f1` through `f3` record frontend feature red/green runs: nine authentication/API,
+twelve discovery/booking/money and six administration tests. The F3 role guard
+already passed in its red run. `frontend-component-gate.txt` records all 27 passing.
+`f4-browser-red.txt` captures real browser failures for a missing mobile button
+name and dialog focus restoration, plus an ambiguous test selector. Its green
+counterpart records all six real backend desktop/mobile journeys passing with
+axe checks. Setup mistakes are excluded from this product red/green evidence.

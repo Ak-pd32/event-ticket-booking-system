@@ -28,7 +28,8 @@ try {
     config: { jwtSecret: randomBytes(32).toString('hex'), appOrigin: origin, production: false },
   });
   const api = app.listen(0, '127.0.0.1');
-  const closeApi = () => new Promise<void>((accept, reject) => api.close((error) => error ? reject(error) : accept()));
+  const closeApi = () =>
+    new Promise<void>((accept, reject) => api.close((error) => (error ? reject(error) : accept())));
   closeTransports = closeApi;
   await new Promise<void>((accept, reject) => {
     api.once('listening', accept);
@@ -46,7 +47,10 @@ try {
       proxy: { '/api': { target: `http://127.0.0.1:${address.port}`, changeOrigin: false } },
     },
   });
-  closeTransports = async () => { await vite.close(); await closeApi(); };
+  closeTransports = async () => {
+    await vite.close();
+    await closeApi();
+  };
   await vite.listen();
   const names = [
     [

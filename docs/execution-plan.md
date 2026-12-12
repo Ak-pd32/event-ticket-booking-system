@@ -1,4 +1,4 @@
-# Backend execution plan
+# Application execution plan
 
 Implement one observable behavior at a time. First write and run its failing test;
 then implement the minimal behavior, rerun affected tests and refactor. HTTP tests
@@ -7,8 +7,9 @@ Unit tests isolate nontrivial money/time rules. Repository and transaction tests
 use real PostgreSQL; concurrency tests use separate database connections.
 
 B0-B6 are complete for the backend. The final backend gate has 168 passing tests;
-the frontend, complete browser journeys, screenshots and final submission remain
-pending. See `test-report.md` for measured coverage and verification scope.
+the frontend now adds 27 behavior tests and six desktop/mobile browser journeys.
+Screenshots are captured; final submission remains pending. See `test-report.md`
+for measured coverage and verification scope.
 
 | Stage | Work                                                               | Gate                                                             |
 | ----- | ------------------------------------------------------------------ | ---------------------------------------------------------------- |
@@ -19,7 +20,10 @@ pending. See `test-report.md` for measured coverage and verification scope.
 | B4    | Booking with stored prices and transactions                        | Quantities, time, totals, persistence and rollback               |
 | B5    | My Bookings and cancellation                                       | Ownership, history, cutoff and exactly-once restoration          |
 | B6    | API journey and concurrent mutations                               | Conservation, no overselling, races and rollback                 |
-| F0+   | React features connected to verified backend                       | Component tests, real API browser journeys and responsive review |
+| F1    | Responsive shell, session and authentication                       | Nine red/green behavior tests                                    |
+| F2    | Discovery, booking, history and cancellation                       | Twelve red/green behavior tests                                  |
+| F3    | Administrator event and inventory management                       | Six red/green behavior tests                                     |
+| F4    | Real backend integration, mobile, keyboard and WCAG checks         | Six desktop/mobile browser journeys; focus/label fixes           |
 
 Critical cases: duplicate codes on create/update; missing/zero/negative/fractional/
 string/overflowing counts; booking all remaining seats; insufficient seats without

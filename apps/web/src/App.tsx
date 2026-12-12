@@ -55,9 +55,12 @@ function Application() {
             {user.role === 'admin' && <NavLink to="/admin">Manage events</NavLink>}
           </nav>
           <div className="account">
-            <span className="account-email">{user.email}</span>
+            <span className="account-email" title={user.email}>
+              {user.email}
+            </span>
             <button
               className="signout"
+              aria-label="Sign out"
               onClick={() => {
                 void logout();
               }}

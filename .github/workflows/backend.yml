@@ -1,4 +1,4 @@
-name: Backend checks
+name: Application checks
 
 on:
   push:
@@ -40,7 +40,10 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run test:coverage
+      - run: npm run test:web
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
       - name: Write coverage to job summary
         if: always()
         run: npm run coverage:summary
@@ -51,3 +54,10 @@ jobs:
         with:
           name: backend-coverage
           path: coverage/
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        continue-on-error: true
+        timeout-minutes: 2
+        with:
+          name: browser-failures
+          path: test-results/

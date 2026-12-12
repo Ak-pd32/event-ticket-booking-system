@@ -42,3 +42,7 @@ resolve gaps in that assessment and can be changed with matching tests.
 17. Timestamp offsets are within 14 hours; the resulting UTC year is 0001-9999.
     This rejects values unsupported by PostgreSQL or the public date contract at
     the HTTP boundary rather than surfacing a database error.
+18. The React SPA uses a same-origin API proxy, cookie sessions and cached server
+    data scoped by user. Inclusive local-date filters become the API's exclusive
+    upper boundary. INR is the configurable default display currency, with exact
+    decimal formatting and no conversion. See `frontend.md` for UI decisions.

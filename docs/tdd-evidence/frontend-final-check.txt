@@ -1,0 +1,102 @@
+
+> event-ticket-booking-system@0.1.0 check
+> npm run typecheck && npm run lint && npm run format:check && npm run test:coverage && npm run test:web && npm run build
+
+
+> event-ticket-booking-system@0.1.0 typecheck
+> tsc --noEmit && npm run typecheck --workspace @event-booking/web
+
+
+> @event-booking/web@0.1.0 typecheck
+> tsc --noEmit
+
+
+> event-ticket-booking-system@0.1.0 lint
+> eslint .
+
+
+> event-ticket-booking-system@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> event-ticket-booking-system@0.1.0 test:coverage
+> vitest run --coverage
+
+
+ RUN  v5.1.2 C:/Users/Akash/Documents/Codex/2026-12-10/he/outputs/event-ticket-booking-system
+      Coverage enabled with v8
+
+
+ Test Files  15 passed (15)
+      Tests  168 passed (168)
+   Start at  17:39:38
+   Duration  48.18s (tests 66%, import 31%, transform 2%, worker 1%)
+
+    Isolate  15 workers spawned · ~227ms startup each (spawn + environment, per file)
+             at least ~3.18s faster with isolate: false — reuses workers across files instead of one per file
+
+ % Coverage report from v8
+----------------|---------|----------|---------|---------|-------------------
+File            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------------|---------|----------|---------|---------|-------------------
+All files       |   97.75 |     92.5 |   98.86 |   98.31 |                   
+ src            |   96.29 |       80 |   83.33 |   96.15 |                   
+  app.ts        |   96.29 |       80 |   83.33 |   96.15 | 22                
+ src/auth       |   98.46 |    92.85 |     100 |   98.41 |                   
+  repository.ts |    90.9 |       50 |     100 |    90.9 | 28                
+ src/bookings   |   95.58 |    86.36 |     100 |   98.46 |                   
+  repository.ts |   91.66 |       75 |     100 |     100 | 51,79             
+  service.ts    |   96.77 |    91.66 |     100 |   96.77 | 21                
+ src/shared     |   96.22 |    89.74 |     100 |   96.22 |                   
+  config.ts     |      80 |    84.61 |     100 |      80 | 13,19             
+  errors.ts     |     100 |     90.9 |     100 |     100 | 25                
+  validation.ts |     100 |     92.3 |     100 |     100 | 9                 
+----------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 97.75% ( 305/312 )
+Branches     : 92.5% ( 111/120 )
+Functions    : 98.86% ( 87/88 )
+Lines        : 98.31% ( 291/296 )
+================================================================================
+
+> event-ticket-booking-system@0.1.0 test:web
+> npm run test --workspace @event-booking/web
+
+
+> @event-booking/web@0.1.0 test
+> vitest run --config vitest.config.ts
+
+
+ RUN  v5.1.2 C:/Users/Akash/Documents/Codex/2026-12-10/he/outputs/event-ticket-booking-system/apps/web
+
+
+ Test Files  5 passed (5)
+      Tests  27 passed (27)
+   Start at  17:40:30
+   Duration  11.00s (environment 49%, tests 29%, setup 14%, import 6%, transform 2%, worker 1%)
+
+
+> event-ticket-booking-system@0.1.0 build
+> npm run build --workspaces --if-present
+
+
+> @event-booking/api@0.1.0 build
+> tsc --project tsconfig.build.json
+
+
+> @event-booking/web@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2280 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.62 kB │ gzip:   0.38 kB
+dist/assets/index-B9qcY0v1.css   27.75 kB │ gzip:   7.12 kB
+dist/assets/index-DU2XQz5-.js   331.90 kB │ gzip: 102.75 kB
+
+✓ built in 1.18s

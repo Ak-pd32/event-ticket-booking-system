@@ -1,10 +1,52 @@
-# Backend verification report
+# Application verification report
 
-Verified on 11 December 2026 (Asia/Calcutta). This report covers B0-B6 of the
-backend. The React frontend, browser journeys, screenshots, deployment and final
-assessment submission are separate milestones.
+Backend verified on 11 December 2026; full application regression verified on
+12 December 2026 (Asia/Calcutta). The React SPA and real backend browser journeys
+are complete. Deployment and final assessment submission remain separate tasks.
 
-## Final local gate
+## Frontend and integration gate
+
+`npm run check` passed after frontend integration: type checks for both workspaces,
+React hook/backend lint, formatting, all 168 API tests with unchanged measured
+coverage, all 27 frontend tests, and production builds for both applications.
+The Vite bundle is approximately 332 kB JavaScript (103 kB gzip), excluding CSS.
+Canonical output: `tdd-evidence/frontend-final-check.txt`.
+
+`npm run test:e2e` passed six journeys: three on desktop Chromium and three with
+Pixel 7 mobile emulation, using installed Chrome on Windows. These exercise the
+actual React app, cookie authentication, Express API and disposable PostgreSQL 19.
+Browser setup in CI installs Playwright Chromium. No application API was mocked.
+Canonical output: `tdd-evidence/f4-browser-green.txt`.
+
+| Stage                                                     | Recorded red                         | Green     |
+| --------------------------------------------------------- | ------------------------------------ | --------- |
+| F1 auth/session/API                                       | 9 failed                             | 9 passed  |
+| F2 discovery, booking, history, cancellation, exact money | 12 failed                            | 12 passed |
+| F3 administrator lifecycle                                | 5 failed, existing role guard passed | 6 passed  |
+| F4 browser integration                                    | 5 failed, desktop admin passed       | 6 passed  |
+
+F4 found missing accessible text on mobile sign-out and absent dialog focus
+restoration. The red run also contained an ambiguous test locator, fixed by
+scoping it to main navigation. An initial disposable seed-column mistake was
+corrected before this recorded run and is not claimed as product TDD evidence.
+
+The browser journeys verify registration, bad credentials, login, combined app
+navigation, real filtered search, a two-ticket exact total, page reload/session
+persistence, booking history, cancellation/seat restoration, logout, admin CRUD,
+inventory additions, archive confirmation, sold-out buttons, keyboard Escape and
+role guarding. Component tests additionally verify every filter parameter,
+inclusive local-day conversion, fractional/over-limit quantities, seat conflicts,
+empty/retry/error states, original prices, past/cancelled history and duplicate
+event errors. Money tests preserve cents beyond the safe integer range.
+
+Automated axe WCAG 2 A/AA and 2.1 AA checks found zero violations on the sampled
+auth, discovery, booking/history, admin and dialog screens. Both viewports passed
+horizontal overflow checks. Screenshots were visually inspected. These sampled
+checks do not certify complete accessibility conformance. Frontend coverage
+percentages were not measured; the API percentages below do not include React.
+See the [screenshot gallery](screenshots/README.md) and [frontend decisions](frontend.md).
+
+## Backend gate and measured coverage
 
 Command: `npm run check`.
 
@@ -75,9 +117,10 @@ started against a fresh PostgreSQL instance and returned readiness 200.
 
 ## Continuous integration
 
-[Backend checks](https://github.com/Ak-pd32/event-ticket-booking-system/actions/workflows/backend.yml)
+[Application checks](https://github.com/Ak-pd32/event-ticket-booking-system/actions/workflows/backend.yml)
 uses a fresh checkout, `npm ci` and a PostgreSQL 19 service on Linux. Type checks,
-lint, formatting, coverage tests and production builds are required checks.
+lint, formatting, API coverage tests, frontend behavior tests, production builds
+and six real browser journeys are required checks.
 Coverage metrics are written to the job summary. HTML artifact upload is optional
 and limited to two minutes: an earlier run passed all quality checks but GitHub's
 artifact finalization returned HTML instead of JSON and exhausted its retries.
@@ -88,7 +131,6 @@ recorded above. The repository retains genuine test-first commits and AI trailer
 
 ## Remaining project delivery work
 
-Build and verify the React SPA against this API; perform responsive/accessibility
-and complete browser-flow checks; capture screenshots; refresh the complete
-original AI conversation history after all sessions finish; then prepare the
+Refresh the complete original AI conversation history after all sessions finish;
+then prepare the
 public repository or verified Git bundle. Deployment remains optional.
