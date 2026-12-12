@@ -1,0 +1,220 @@
+
+> @event-booking/web@0.1.0 test
+> vitest run --config vitest.config.ts --reporter=dot
+
+
+ RUN  v5.1.2 C:/Users/Akash/Documents/Codex/2026-12-10/he/outputs/event-ticket-booking-system/apps/web
+
+xxxxxxxxx
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/api.test.ts > API boundary > sends cookies and JSON and unwraps the response envelope
+Error: API client not implemented.
+ ❯ api src/lib/api.ts:6:9
+      4|
+      5| export async function api<T>(_path: string, _options: { method?: strin…
+      6|   throw new Error('API client not implemented.');
+       |         ^
+      7| }
+      8|
+ ❯ tests/api.test.ts:14:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/api.test.ts > API boundary > accepts a successful empty response
+AssertionError: promise rejected "Error: API client not implemented." instead of resolving
+ ❯ tests/api.test.ts:18:56
+     16|   it('accepts a successful empty response', async () => {
+     17|     server.use(http.delete('*/api/example', () => new HttpResponse(nul…
+     18|     await expect(api('/example', { method: 'DELETE' })).resolves.toBeU…
+       |                                                        ^
+     19|   });
+     20|   it('exposes a clear fallback for a non-JSON server failure', async (…
+
+Caused by: Error: API client not implemented.
+ ❯ api src/lib/api.ts:6:9
+ ❯ tests/api.test.ts:18:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/api.test.ts > API boundary > exposes a clear fallback for a non-JSON server failure
+AssertionError: expected Error: API client not implemented. to match object { status: 502, …(1) }
+
+- Expected
++ Received
+
+- {
+-   "message": "The service is unavailable. Please try again.",
+-   "status": 502,
++ Error {
++   "message": "API client not implemented.",
+  }
+
+ ❯ tests/api.test.ts:22:34
+     20|   it('exposes a clear fallback for a non-JSON server failure', async (…
+     21|     server.use(http.get('*/api/example', () => new HttpResponse('<html…
+     22|     await expect(api('/example')).rejects.toMatchObject({ status: 502,…
+       |                                  ^
+     23|   });
+     24| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  tests/auth.test.tsx > F1 authentication and navigation > shows sign-in for an unauthenticated visitor
+TestingLibraryElementError: Unable to find role="heading" and name "Welcome back."
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/auth.test.tsx:15:25
+     13|   it('shows sign-in for an unauthenticated visitor', async () => {
+     14|     open();
+     15|     expect(await screen.findByRole('heading', { name: 'Welcome back.' …
+       |                         ^
+     16|     expect(screen.getByLabelText('Email address')).toBeVisible();
+     17|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  tests/auth.test.tsx > F1 authentication and navigation > logs in through the API and displays authenticated event navigation
+TestingLibraryElementError: Unable to find a label with the text of: Email address
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/auth.test.tsx:23:39
+     21|     server.use(http.post('*/api/auth/login', async ({ request }) => { …
+     22|     open();
+     23|     await userEvent.type(await screen.findByLabelText('Email address')…
+       |                                       ^
+     24|     await userEvent.type(screen.getByLabelText('Password'), 'correct h…
+     25|     await userEvent.click(screen.getByRole('button', { name: 'Sign in'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  tests/auth.test.tsx > F1 authentication and navigation > shows a useful credential error without losing the email
+TestingLibraryElementError: Unable to find a label with the text of: Email address
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/auth.test.tsx:34:39
+     32|     server.use(http.post('*/api/auth/login', () => HttpResponse.json({…
+     33|     open();
+     34|     await userEvent.type(await screen.findByLabelText('Email address')…
+       |                                       ^
+     35|     await userEvent.type(screen.getByLabelText('Password'), 'incorrect…
+     36|     await userEvent.click(screen.getByRole('button', { name: 'Sign in'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  tests/auth.test.tsx > F1 authentication and navigation > registers a new account and returns to sign-in with a confirmation
+TestingLibraryElementError: Unable to find a label with the text of: Email address
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/auth.test.tsx:45:39
+     43|     server.use(http.post('*/api/auth/register', async ({ request }) =>…
+     44|     open('/register');
+     45|     await userEvent.type(await screen.findByLabelText('Email address')…
+       |                                       ^
+     46|     await userEvent.type(screen.getByLabelText('Password'), 'correct h…
+     47|     await userEvent.click(screen.getByRole('button', { name: 'Create a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  tests/auth.test.tsx > F1 authentication and navigation > restores an admin session and logs out
+TestingLibraryElementError: Unable to find role="link" and name "Manage events"
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/auth.test.tsx:55:25
+     53|     server.use(http.get('*/api/auth/me', () => HttpResponse.json({ dat…
+     54|     open();
+     55|     expect(await screen.findByRole('link', { name: 'Manage events' }))…
+       |                         ^
+     56|     await userEvent.click(screen.getByRole('button', { name: 'Sign out…
+     57|     expect(await screen.findByRole('heading', { name: 'Welcome back.' …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  tests/auth.test.tsx > F1 authentication and navigation > shows connection failure with a retry instead of pretending the user is logged out
+TestingLibraryElementError: Unable to find role="alert"
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/auth.test.tsx:63:25
+     61|     server.use(http.get('*/api/auth/me', () => HttpResponse.json({ err…
+     62|     open();
+     63|     expect(await screen.findByRole('alert')).toHaveTextContent('Servic…
+       |                         ^
+     64|     expect(screen.getByRole('button', { name: 'Try again' })).toBeVisi…
+     65|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  9 failed (9)
+   Start at  17:17:12
+   Duration  13.10s (environment 48%, tests 34%, setup 13%, import 2%, transform 2%)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path C:\Users\Akash\Documents\Codex\2026-12-10\he\outputs\event-ticket-booking-system\apps\web
+npm error workspace @event-booking/web@0.1.0
+npm error location C:\Users\Akash\Documents\Codex\2026-12-10\he\outputs\event-ticket-booking-system\apps\web
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c vitest run --config vitest.config.ts --reporter=dot
