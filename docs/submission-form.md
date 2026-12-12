@@ -24,40 +24,43 @@ is optional, so it can also be left blank. A localhost URL is not a hosted demo.
 
 https://github.com/Ak-pd32/event-ticket-booking-system/blob/main/apps/api/src/bookings/service.ts
 
-I am most proud of the booking and cancellation flow in this assessment, developed
-with OpenAI Codex assistance. A booking updates inventory and saves its record in
-one database transaction. Event row locks prevent overselling, historical prices
-are preserved, and cancellation checks ownership and returns seats only once.
-The tests cover invalid quantities, time boundaries, rollback and concurrent
-requests. I value this because correctness is checked when operations fail or
-compete, as well as when they succeed. Next I would add request idempotency so a
-retry after a network timeout cannot create a second booking, and improve
-production tracing and operational metrics.
+I am most proud of the booking and cancellation flow in this assessment and the
+AI-assisted development process behind it. I used OpenAI Codex for requirements
+planning, test-first implementation, debugging and documentation. The resulting
+flow uses database transactions and row locks to prevent overselling, preserves
+historical prices and restores seats only once during cancellation. Its tests
+exercise invalid requests, rollback and concurrent operations. I value the
+combination of AI assistance and observable checks against the requirements.
+Next I would add idempotent booking requests and integrate AI-powered event
+search: an LLM could translate a request such as "a music event this weekend
+under 1000" into supported filters. The backend would validate those filters and
+remain authoritative for prices, availability and booking decisions.
 
 ## A feature works locally but fails for 1 in 20 production users with no errors
 
-I would first define what failure means and collect a few affected examples,
-timestamps and request IDs. I would compare successful and failed journeys by
-browser, device, account state, app version, region and rollout time. I would add
-privacy-conscious frontend/server logs and tracing around the failing steps,
-including response status, timing and relevant state changes. I would then test
-specific hypotheses such as expired sessions, slow networks, stale caches,
-concurrent requests or timezone differences in a production-like environment.
-Once reproduced, I would write a regression test, make the smallest fix and
-monitor its rollout. If impact were serious, I would consider a safe rollback
-while investigating.
+I would first define the failed outcome and collect affected examples, timestamps
+and request IDs. I would compare successful and failed journeys by browser,
+device, account state, app version and network conditions, adding logs and tracing
+where visibility is missing. I would use an AI assistant to examine relevant code,
+suggest hypotheses and help analyse sanitized logs, then verify its suggestions
+with traces and reproducible tests. If the feature used an AI service, I would
+also check provider rate limits, timeouts, model/prompt versions and invalid or
+unexpected outputs. After reproducing the issue, I would write a regression test,
+make the smallest fix and monitor the rollout. For serious impact, I would
+consider a safe rollback while investigating.
 
 ## An unfamiliar language/framework with a three-day deadline: day one
 
-On the first day I would clarify the required outcome, acceptance criteria and
-must-have scope. I would use the official quickstart to get the project, build
-and test commands running, then learn the language/framework concepts needed for
-the main workflow. By midday I would aim to build a small end-to-end slice with
-real input and output, writing a behavior test before its implementation. In the
-afternoon I would add essential validation and error handling, document setup,
-and commit the working slice. I would identify the largest remaining risks and
-plan day two for core functionality and day three for integration, testing and
-delivery. If blocked, I would ask a focused question early.
+On day one I would clarify the acceptance criteria, deadline and must-have scope.
+I would use the official quickstart alongside an AI assistant to learn the core
+concepts, explain unfamiliar code and generate small examples, checking its
+suggestions against documentation and actual execution. I would then build a
+small end-to-end slice, writing a behavior test before implementation and using
+AI to help with scaffolding and debugging. If the task required AI integration,
+I would start with one server-side model call, protected API credentials, validated
+output, a timeout/fallback and a few representative evaluation cases. By the end
+of the day I would have a working slice, tests, setup notes and commits, with the
+largest risks identified for the remaining two days.
 
 ## Resume
 
