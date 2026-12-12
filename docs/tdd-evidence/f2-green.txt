@@ -1,0 +1,14 @@
+
+> @event-booking/web@0.1.0 test
+> vitest run --config vitest.config.ts tests/events.test.tsx tests/format.test.ts --reporter=dot
+
+
+ RUN  v5.1.2 C:/Users/Akash/Documents/Codex/2026-12-10/he/outputs/event-ticket-booking-system/apps/web
+
+············
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  17:28:09
+   Duration  10.34s (environment 53%, tests 23%, setup 16%, import 4%, transform 3%)
+

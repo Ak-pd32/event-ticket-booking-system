@@ -21,6 +21,7 @@ describe('F2 discovery and booking', () => {
     await userEvent.type(screen.getByLabelText('Event name'), 'Build');
     await userEvent.type(screen.getByLabelText('Venue'), 'City');
     await userEvent.type(screen.getByLabelText('Category'), 'conference');
+    await userEvent.click(screen.getByText('Dates & price range'));
     await userEvent.type(screen.getByLabelText('From date'), '2030-06-01');
     await userEvent.type(screen.getByLabelText('Through date'), '2030-06-30');
     await userEvent.type(screen.getByLabelText('Minimum price'), '50.00');
