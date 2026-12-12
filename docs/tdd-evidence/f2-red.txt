@@ -1,0 +1,3680 @@
+
+> @event-booking/web@0.1.0 test
+> vitest run --config vitest.config.ts tests/events.test.tsx tests/format.test.ts --reporter=dot
+
+
+ RUN  v5.1.2 C:/Users/Akash/Documents/Codex/2026-12-10/he/outputs/event-ticket-booking-system/apps/web
+
+xxxxxxxxxxxx
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/events.test.tsx > F2 discovery and booking > shows event details and combines all search filters using the backend contract
+TestingLibraryElementError: Unable to find role="heading" and name "Build Together Summit"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        Find your next great experience.
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        Find your next great experience.
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/events.test.tsx:19:25
+     17|     server.use(http.get('*/api/events/search', ({ request }) => { sear…
+     18|     open();
+     19|     expect(await screen.findByRole('heading', { name: event.name })).t…
+       |                         ^
+     20|     expect(screen.getByText(event.venue)).toBeVisible();
+     21|     await userEvent.type(screen.getByLabelText('Event name'), 'Build');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  tests/events.test.tsx > F2 discovery and booking > disables booking for sold out and started events
+TestingLibraryElementError: Unable to find role="button" and name "Sold out"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        Find your next great experience.
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        Find your next great experience.
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/events.test.tsx:42:25
+     40|     server.use(http.get('*/api/events', () => HttpResponse.json({ data…
+     41|     open();
+     42|     expect(await screen.findByRole('button', { name: 'Sold out' })).to…
+       |                         ^
+     43|     expect(screen.getByRole('button', { name: 'Event started' })).toBe…
+     44|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  tests/events.test.tsx > F2 discovery and booking > shows an empty state and can recover from a failed event request
+TestingLibraryElementError: Unable to find role="alert"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        Find your next great experience.
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        Find your next great experience.
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/events.test.tsx:48:25
+     46|     server.use(http.get('*/api/events', () => HttpResponse.json({ erro…
+     47|     open();
+     48|     expect(await screen.findByRole('alert')).toHaveTextContent('Events…
+       |                         ^
+     49|     server.use(http.get('*/api/events', () => HttpResponse.json({ data…
+     50|     await userEvent.click(screen.getByRole('button', { name: 'Try agai…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  tests/events.test.tsx > F2 discovery and booking > books a whole quantity with an exact total and refreshes the inventory
+TestingLibraryElementError: Unable to find role="button" and name "Book Build Together Summit"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        Find your next great experience.
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        Find your next great experience.
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/events.test.tsx:58:40
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  tests/events.test.tsx > F2 discovery and booking > prevents fractional and excessive quantities before sending a booking
+TestingLibraryElementError: Unable to find role="button" and name "Book Build Together Summit"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        Find your next great experience.
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        Find your next great experience.
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/events.test.tsx:70:40
+     68|   it('prevents fractional and excessive quantities before sending a bo…
+     69|     open();
+     70|     await userEvent.click(await screen.findByRole('button', { name: `B…
+       |                                        ^
+     71|     const quantity = screen.getByLabelText('Number of tickets');
+     72|     await userEvent.clear(quantity); await userEvent.type(quantity, '1…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  tests/events.test.tsx > F2 discovery and booking > keeps the dialog open on a seat conflict and refreshes availability
+TestingLibraryElementError: Unable to find role="button" and name "Book Build Together Summit"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        Find your next great experience.
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        Find your next great experience.
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/events.test.tsx:80:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  tests/events.test.tsx > F2 discovery and booking > returns to sign-in when a protected request reports an expired session
+TestingLibraryElementError: Unable to find role="heading" and name "Welcome back."
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        Find your next great experience.
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            class=""
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        Find your next great experience.
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/events.test.tsx:89:25
+     87|     server.use(http.get('*/api/events', () => HttpResponse.json({ erro…
+     88|     open();
+     89|     expect(await screen.findByRole('heading', { name: 'Welcome back.' …
+       |                         ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  tests/events.test.tsx > F2 my bookings and cancellation > loads booking history and restores seats through cancellation
+TestingLibraryElementError: Unable to find role="heading" and name "Build Together Summit"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            class=""
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        My bookings
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            class=""
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        My bookings
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/events.test.tsx:97:25
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  tests/events.test.tsx > F2 my bookings and cancellation > preserves cancelled and past bookings without allowing another cancellation
+TestingLibraryElementError: Unable to find an element with the text: Cancelled. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            class=""
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        My bookings
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            class=""
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        My bookings
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/events.test.tsx:108:25
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  tests/events.test.tsx > F2 my bookings and cancellation > shows an empty history with a way to discover events
+TestingLibraryElementError: Unable to find role="heading" and name "Your next story starts here."
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            class=""
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        My bookings
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path
+                  d="M13 5v2"
+                />
+                <path
+                  d="M13 17v2"
+                />
+                <path
+                  d="M13 11v2"
+                />
+              </svg>
+            </span>
+            passage
+            <span
+              class="brand-dot"
+            >
+              .
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+        >
+          <a
+            class=""
+            data-discover="true"
+            href="/"
+          >
+            Explore events
+          </a>
+          <a
+            aria-current="page"
+            class="active"
+            data-discover="true"
+            href="/bookings"
+          >
+            My bookings
+          </a>
+        </nav>
+        <div
+          class="account"
+        >
+          <span
+            class="account-email"
+          >
+            sam@example.test
+          </span>
+          <button
+            class="signout"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-log-out"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m16 17 5-5-5-5"
+              />
+              <path
+                d="M21 12H9"
+              />
+              <path
+                d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+              />
+            </svg>
+            <span>
+              Sign out
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      class="container page"
+    >
+      <h1>
+        My bookings
+      </h1>
+    </main>
+    <footer
+      class="site-footer container"
+    >
+      <span
+        class="brand"
+      >
+        <span
+          class="brand-icon"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-ticket"
+            fill="none"
+            height="23"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="23"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+            />
+            <path
+              d="M13 5v2"
+            />
+            <path
+              d="M13 17v2"
+            />
+            <path
+              d="M13 11v2"
+            />
+          </svg>
+        </span>
+        passage
+        <span
+          class="brand-dot"
+        >
+          .
+        </span>
+      </span>
+      <span>
+        Good experiences. Great memories.
+      </span>
+      <span>
+        Made for being there.
+      </span>
+    </footer>
+  </div>
+</body>
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/events.test.tsx:114:25
+    112|   it('shows an empty history with a way to discover events', async () …
+    113|     open('/bookings');
+    114|     expect(await screen.findByRole('heading', { name: 'Your next story…
+       |                         ^
+    115|     expect(screen.getByRole('link', { name: 'Find an event' })).toHave…
+    116|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  tests/format.test.ts > Exact money display > multiplies decimal prices without floating point rounding
+AssertionError: expected '' to be '300.30' // Object.is equality
+
+- Expected
++ Received
+
+- 300.30
+
+ ❯ tests/format.test.ts:4:102
+      2| import { money, total } from '../src/lib/format';
+      3| describe('Exact money display', () => {
+      4|   it('multiplies decimal prices without floating point rounding', () =…
+       |                                                                                                      ^
+      5|   it('preserves cents above JavaScript safe integer precision', () => …
+      6| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  tests/format.test.ts > Exact money display > preserves cents above JavaScript safe integer precision
+AssertionError: expected '' to contain '.01'
+
+- Expected
++ Received
+
+- .01
+
+ ❯ tests/format.test.ts:5:110
+      3| describe('Exact money display', () => {
+      4|   it('multiplies decimal prices without floating point rounding', () =…
+      5|   it('preserves cents above JavaScript safe integer precision', () => …
+       |                                                                                                              ^
+      6| });
+      7|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  12 failed (12)
+   Start at  17:23:58
+   Duration  15.47s (tests 53%, environment 34%, setup 9%, import 3%, transform 1%)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path C:\Users\Akash\Documents\Codex\2026-12-10\he\outputs\event-ticket-booking-system\apps\web
+npm error workspace @event-booking/web@0.1.0
+npm error location C:\Users\Akash\Documents\Codex\2026-12-10\he\outputs\event-ticket-booking-system\apps\web
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c vitest run --config vitest.config.ts tests/events.test.tsx tests/format.test.ts --reporter=dot
