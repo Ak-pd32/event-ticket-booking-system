@@ -1,0 +1,474 @@
+
+> @event-booking/web@0.1.0 test
+> vitest run --config vitest.config.ts tests/admin.test.tsx --reporter=dot
+
+
+ RUN  v5.1.2 C:/Users/Akash/Documents/Codex/2026-12-10/he/outputs/event-ticket-booking-system/apps/web
+
+·xxxxx
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/admin.test.tsx > F3 event administration > creates an event with all required fields and initial inventory
+TestingLibraryElementError: Unable to find role="button" and name "Create event"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path...
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/admin.test.tsx:23:48
+     21|     let body: unknown;
+     22|     server.use(http.post('*/api/events', async ({ request }) => { body…
+     23|     open(); await userEvent.click(await screen.findByRole('button', { …
+       |                                                ^
+     24|     await userEvent.type(screen.getByLabelText('Event code'), 'NEW-01'…
+     25|     await userEvent.type(screen.getByLabelText('Event name'), 'New exp…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/admin.test.tsx > F3 event administration > edits metadata without resubmitting seat counts
+TestingLibraryElementError: Unable to find role="button" and name "Edit Build Together Summit"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path...
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/admin.test.tsx:39:48
+     37|     let body: unknown;
+     38|     server.use(http.put(`*/api/events/${event.id}`, async ({ request }…
+     39|     open(); await userEvent.click(await screen.findByRole('button', { …
+       |                                                ^
+     40|     expect(screen.queryByLabelText('Initial seats')).not.toBeInTheDocu…
+     41|     await userEvent.clear(screen.getByLabelText('Event name'));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/admin.test.tsx > F3 event administration > adds whole seats using the dedicated inventory endpoint
+TestingLibraryElementError: Unable to find role="button" and name "Add seats to Build Together Summit"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path...
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/admin.test.tsx:51:48
+     49|     let body: unknown;
+     50|     server.use(http.post(`*/api/events/${event.id}/add-seats`, async (…
+     51|     open(); await userEvent.click(await screen.findByRole('button', { …
+       |                                                ^
+     52|     const input = screen.getByLabelText('Seats to add');
+     53|     await userEvent.type(input, '0');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/admin.test.tsx > F3 event administration > requires explicit deletion confirmation and retains the history explanation
+TestingLibraryElementError: Unable to find role="button" and name "Delete Build Together Summit"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path...
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/admin.test.tsx:63:48
+     61|     let deleted = false;
+     62|     server.use(http.delete(`*/api/events/${event.id}`, () => { deleted…
+     63|     open(); await userEvent.click(await screen.findByRole('button', { …
+       |                                                ^
+     64|     expect(screen.getByRole('dialog')).toHaveTextContent('Existing boo…
+     65|     expect(deleted).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/admin.test.tsx > F3 event administration > keeps entered values and displays duplicate-code errors from the API
+TestingLibraryElementError: Unable to find role="button" and name "Edit Build Together Summit"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path...
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <header
+      class="site-header"
+    >
+      <div
+        class="header-inner"
+      >
+        <a
+          aria-label="Passage home"
+          data-discover="true"
+          href="/"
+        >
+          <span
+            class="brand"
+          >
+            <span
+              class="brand-icon"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-ticket"
+                fill="none"
+                height="23"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="23"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+                />
+                <path...
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/admin.test.tsx:72:48
+     70|   it('keeps entered values and displays duplicate-code errors from the…
+     71|     server.use(http.put(`*/api/events/${event.id}`, () => HttpResponse…
+     72|     open(); await userEvent.click(await screen.findByRole('button', { …
+       |                                                ^
+     73|     await userEvent.click(screen.getByRole('button', { name: 'Save eve…
+     74|     expect(await screen.findByRole('alert')).toHaveTextContent('Event …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 1 passed (6)
+   Start at  17:28:57
+   Duration  9.61s (tests 57%, environment 27%, setup 8%, import 6%, transform 2%)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path C:\Users\Akash\Documents\Codex\2026-12-10\he\outputs\event-ticket-booking-system\apps\web
+npm error workspace @event-booking/web@0.1.0
+npm error location C:\Users\Akash\Documents\Codex\2026-12-10\he\outputs\event-ticket-booking-system\apps\web
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c vitest run --config vitest.config.ts tests/admin.test.tsx --reporter=dot
