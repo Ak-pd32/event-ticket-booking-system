@@ -5,3 +5,5 @@ coverage
 package-lock.json
 prompts
 docs/tdd-evidence
+test-results
+playwright-report

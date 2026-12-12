@@ -7,7 +7,13 @@ import { App } from '../src/App';
 import { server } from './server';
 import { user } from './fixtures';
 
-function open(path = '/') { render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>); }
+function open(path = '/') {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+}
 
 describe('F1 authentication and navigation', () => {
   it('shows sign-in for an unauthenticated visitor', async () => {
@@ -18,7 +24,12 @@ describe('F1 authentication and navigation', () => {
 
   it('logs in through the API and displays authenticated event navigation', async () => {
     let submitted: unknown;
-    server.use(http.post('*/api/auth/login', async ({ request }) => { submitted = await request.json(); return HttpResponse.json({ data: user }); }));
+    server.use(
+      http.post('*/api/auth/login', async ({ request }) => {
+        submitted = await request.json();
+        return HttpResponse.json({ data: user });
+      }),
+    );
     open();
     await userEvent.type(await screen.findByLabelText('Email address'), user.email);
     await userEvent.type(screen.getByLabelText('Password'), 'correct horse battery staple');
@@ -29,7 +40,14 @@ describe('F1 authentication and navigation', () => {
   });
 
   it('shows a useful credential error without losing the email', async () => {
-    server.use(http.post('*/api/auth/login', () => HttpResponse.json({ error: { message: 'Email or password is incorrect.' } }, { status: 401 })));
+    server.use(
+      http.post('*/api/auth/login', () =>
+        HttpResponse.json(
+          { error: { message: 'Email or password is incorrect.' } },
+          { status: 401 },
+        ),
+      ),
+    );
     open();
     await userEvent.type(await screen.findByLabelText('Email address'), user.email);
     await userEvent.type(screen.getByLabelText('Password'), 'incorrect password');
@@ -40,7 +58,12 @@ describe('F1 authentication and navigation', () => {
 
   it('registers a new account and returns to sign-in with a confirmation', async () => {
     let submitted: unknown;
-    server.use(http.post('*/api/auth/register', async ({ request }) => { submitted = await request.json(); return HttpResponse.json({ data: user }, { status: 201 }); }));
+    server.use(
+      http.post('*/api/auth/register', async ({ request }) => {
+        submitted = await request.json();
+        return HttpResponse.json({ data: user }, { status: 201 });
+      }),
+    );
     open('/register');
     await userEvent.type(await screen.findByLabelText('Email address'), user.email);
     await userEvent.type(screen.getByLabelText('Password'), 'correct horse battery staple');
@@ -50,7 +73,10 @@ describe('F1 authentication and navigation', () => {
   });
 
   it('restores an admin session and logs out', async () => {
-    server.use(http.get('*/api/auth/me', () => HttpResponse.json({ data: { ...user, role: 'admin' } })), http.post('*/api/auth/logout', () => new HttpResponse(null, { status: 204 })));
+    server.use(
+      http.get('*/api/auth/me', () => HttpResponse.json({ data: { ...user, role: 'admin' } })),
+      http.post('*/api/auth/logout', () => new HttpResponse(null, { status: 204 })),
+    );
     open();
     expect(await screen.findByRole('link', { name: 'Manage events' })).toBeVisible();
     await userEvent.click(screen.getByRole('button', { name: 'Sign out' }));
@@ -58,7 +84,11 @@ describe('F1 authentication and navigation', () => {
   });
 
   it('shows connection failure with a retry instead of pretending the user is logged out', async () => {
-    server.use(http.get('*/api/auth/me', () => HttpResponse.json({ error: { message: 'Service unavailable.' } }, { status: 503 })));
+    server.use(
+      http.get('*/api/auth/me', () =>
+        HttpResponse.json({ error: { message: 'Service unavailable.' } }, { status: 503 }),
+      ),
+    );
     open();
     expect(await screen.findByRole('alert')).toHaveTextContent('Service unavailable.');
     expect(screen.getByRole('button', { name: 'Try again' })).toBeVisible();

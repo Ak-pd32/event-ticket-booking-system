@@ -1,0 +1,407 @@
+
+> event-ticket-booking-system@0.1.0 test:e2e
+> playwright test
+
+[WebServer] (node:18356) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:21536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:26644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:26644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:9244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [desktop] › tests\e2e\journeys.spec.ts:48:1 › customer registers, filters, books, reloads, cancels and logs out (7.7s)
+(node:26168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [desktop] › tests\e2e\journeys.spec.ts:103:1 › administrator creates, edits, adds seats and archives an event (5.7s)
+  x  3 [desktop] › tests\e2e\journeys.spec.ts:152:1 › authentication errors, keyboard dialog dismissal and role guard work (10.9s)
+(node:14080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 [mobile] › tests\e2e\journeys.spec.ts:48:1 › customer registers, filters, books, reloads, cancels and logs out (3.7s)
+(node:23980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  5 [mobile] › tests\e2e\journeys.spec.ts:103:1 › administrator creates, edits, adds seats and archives an event (3.1s)
+(node:31360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  6 [mobile] › tests\e2e\journeys.spec.ts:152:1 › authentication errors, keyboard dialog dismissal and role guard work (11.1s)
+
+
+  1) [desktop] › tests\e2e\journeys.spec.ts:48:1 › customer registers, filters, books, reloads, cancels and logs out 
+
+    Error: locator.click: Error: strict mode violation: getByRole('link', { name: 'Explore events', exact: true }) resolved to 2 elements:
+        1) <a class="" href="/" data-discover="true">Explore events</a> aka getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Explore events' })
+        2) <a href="/" data-discover="true" class="button secondary">Explore events</a> aka getByRole('main').getByRole('link', { name: 'Explore events' })
+
+    Call log:
+      - waiting for getByRole('link', { name: 'Explore events', exact: true })
+
+
+      91 |   await page.getByRole('button', { name: 'Confirm cancellation' }).click();
+      92 |   await expect(page.getByText('Cancelled', { exact: true })).toBeVisible();
+    > 93 |   await page.getByRole('link', { name: 'Explore events', exact: true }).click();
+         |                                                                         ^
+      94 |   await page.getByLabel('Event name', { exact: true }).fill(name);
+      95 |   await page.getByRole('button', { name: 'Apply filters' }).click();
+      96 |   await expect(page.locator('.event-card')).toHaveCount(1);
+        at C:\Users\Akash\Documents\Codex\2026-12-10\he\outputs\event-ticket-booking-system\tests\e2e\journeys.spec.ts:93:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\journeys-customer-register-d0ca7-eloads-cancels-and-logs-out-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\journeys-customer-register-d0ca7-eloads-cancels-and-logs-out-desktop\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journeys-customer-register-d0ca7-eloads-cancels-and-logs-out-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\journeys-customer-register-d0ca7-eloads-cancels-and-logs-out-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop] › tests\e2e\journeys.spec.ts:152:1 › authentication errors, keyboard dialog dismissal and role guard work 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('button', { name: 'Book Build Together Summit', exact: true })
+    Expected: focused
+    Received: inactive
+    Timeout:  8000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('button', { name: 'Book Build Together Summit', exact: true }) with timeout 8000ms
+      - waiting for getByRole('button', { name: 'Book Build Together Summit', exact: true })
+        19 × locator resolved to <button class="button primary" aria-label="Book Build Together Summit">Book tickets</button>
+           - unexpected value "inactive"
+
+
+      182 |   await page.keyboard.press('Escape');
+      183 |   await expect(page.getByRole('dialog')).toHaveCount(0);
+    > 184 |   await expect(book).toBeFocused();
+          |                      ^
+      185 |   await page.goto('/admin');
+      186 |   await expect(
+      187 |     page.getByRole('heading', { name: 'This page is for event administrators.' }),
+        at C:\Users\Akash\Documents\Codex\2026-12-10\he\outputs\event-ticket-booking-system\tests\e2e\journeys.spec.ts:184:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\journeys-authentication-er-c315c-smissal-and-role-guard-work-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\journeys-authentication-er-c315c-smissal-and-role-guard-work-desktop\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journeys-authentication-er-c315c-smissal-and-role-guard-work-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\journeys-authentication-er-c315c-smissal-and-role-guard-work-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [mobile] › tests\e2e\journeys.spec.ts:48:1 › customer registers, filters, books, reloads, cancels and logs out 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 95
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure buttons have discernible text",
+    +     "help": "Buttons must have discernible text",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+    +     "id": "button-name",
+    +     "impact": "critical",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "button-has-visible-text",
+    +             "impact": "critical",
+    +             "message": "Element does not have inner text that is visible to screen readers",
+    +             "relatedNodes": Array [],
+    +           },
+    +           Object {
+    +             "data": null,
+    +             "id": "aria-label",
+    +             "impact": "critical",
+    +             "message": "aria-label attribute does not exist or is empty",
+    +             "relatedNodes": Array [],
+    +           },
+    +           Object {
+    +             "data": null,
+    +             "id": "aria-labelledby",
+    +             "impact": "critical",
+    +             "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty",
+    +             "relatedNodes": Array [],
+    +           },
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noAttr",
+    +             },
+    +             "id": "non-empty-title",
+    +             "impact": "critical",
+    +             "message": "Element has no title attribute",
+    +             "relatedNodes": Array [],
+    +           },
+    +           Object {
+    +             "data": null,
+    +             "id": "implicit-label",
+    +             "impact": "critical",
+    +             "message": "Element does not have an implicit (wrapped) <label>",
+    +             "relatedNodes": Array [],
+    +           },
+    +           Object {
+    +             "data": null,
+    +             "id": "explicit-label",
+    +             "impact": "critical",
+    +             "message": "Element does not have an explicit <label>",
+    +             "relatedNodes": Array [],
+    +           },
+    +           Object {
+    +             "data": null,
+    +             "id": "presentational-role",
+    +             "impact": "critical",
+    +             "message": "Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element does not have inner text that is visible to screen readers
+    +   aria-label attribute does not exist or is empty
+    +   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty
+    +   Element has no title attribute
+    +   Element does not have an implicit (wrapped) <label>
+    +   Element does not have an explicit <label>
+    +   Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+    +         "html": "<button class=\"signout\">",
+    +         "impact": "critical",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".signout",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.name-role-value",
+    +       "wcag2a",
+    +       "wcag412",
+    +       "section508",
+    +       "section508.22.a",
+    +       "TTv5",
+    +       "TT6.a",
+    +       "EN-301-549",
+    +       "EN-9.4.1.2",
+    +       "ACT",
+    +       "RGAAv4",
+    +       "RGAA-11.9.1",
+    +     ],
+    +   },
+    + ]
+
+      41 |     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+      42 |     .analyze();
+    > 43 |   expect(result.violations).toEqual([]);
+         |                             ^
+      44 |   expect(
+      45 |     await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      46 |   ).toBeTruthy();
+        at accessible (C:\Users\Akash\Documents\Codex\2026-12-10\he\outputs\event-ticket-booking-system\tests\e2e\journeys.spec.ts:43:29)
+        at C:\Users\Akash\Documents\Codex\2026-12-10\he\outputs\event-ticket-booking-system\tests\e2e\journeys.spec.ts:66:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\journeys-customer-register-d0ca7-eloads-cancels-and-logs-out-mobile\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\journeys-customer-register-d0ca7-eloads-cancels-and-logs-out-mobile\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journeys-customer-register-d0ca7-eloads-cancels-and-logs-out-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\journeys-customer-register-d0ca7-eloads-cancels-and-logs-out-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [mobile] › tests\e2e\journeys.spec.ts:103:1 › administrator creates, edits, adds seats and archives an event 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 95
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure buttons have discernible text",
+    +     "help": "Buttons must have discernible text",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+    +     "id": "button-name",
+    +     "impact": "critical",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "button-has-visible-text",
+    +             "impact": "critical",
+    +             "message": "Element does not have inner text that is visible to screen readers",
+    +             "relatedNodes": Array [],
+    +           },
+    +           Object {
+    +             "data": null,
+    +             "id": "aria-label",
+    +             "impact": "critical",
+    +             "message": "aria-label attribute does not exist or is empty",
+    +             "relatedNodes": Array [],
+    +           },
+    +           Object {
+    +             "data": null,
+    +             "id": "aria-labelledby",
+    +             "impact": "critical",
+    +             "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty",
+    +             "relatedNodes": Array [],
+    +           },
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noAttr",
+    +             },
+    +             "id": "non-empty-title",
+    +             "impact": "critical",
+    +             "message": "Element has no title attribute",
+    +             "relatedNodes": Array [],
+    +           },
+    +           Object {
+    +             "data": null,
+    +             "id": "implicit-label",
+    +             "impact": "critical",
+    +             "message": "Element does not have an implicit (wrapped) <label>",
+    +             "relatedNodes": Array [],
+    +           },
+    +           Object {
+    +             "data": null,
+    +             "id": "explicit-label",
+    +             "impact": "critical",
+    +             "message": "Element does not have an explicit <label>",
+    +             "relatedNodes": Array [],
+    +           },
+    +           Object {
+    +             "data": null,
+    +             "id": "presentational-role",
+    +             "impact": "critical",
+    +             "message": "Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element does not have inner text that is visible to screen readers
+    +   aria-label attribute does not exist or is empty
+    +   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty
+    +   Element has no title attribute
+    +   Element does not have an implicit (wrapped) <label>
+    +   Element does not have an explicit <label>
+    +   Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+    +         "html": "<button class=\"signout\">",
+    +         "impact": "critical",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".signout",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.name-role-value",
+    +       "wcag2a",
+    +       "wcag412",
+    +       "section508",
+    +       "section508.22.a",
+    +       "TTv5",
+    +       "TT6.a",
+    +       "EN-301-549",
+    +       "EN-9.4.1.2",
+    +       "ACT",
+    +       "RGAAv4",
+    +       "RGAA-11.9.1",
+    +     ],
+    +   },
+    + ]
+
+      41 |     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+      42 |     .analyze();
+    > 43 |   expect(result.violations).toEqual([]);
+         |                             ^
+      44 |   expect(
+      45 |     await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      46 |   ).toBeTruthy();
+        at accessible (C:\Users\Akash\Documents\Codex\2026-12-10\he\outputs\event-ticket-booking-system\tests\e2e\journeys.spec.ts:43:29)
+        at C:\Users\Akash\Documents\Codex\2026-12-10\he\outputs\event-ticket-booking-system\tests\e2e\journeys.spec.ts:107:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\journeys-administrator-cre-ca6fb-seats-and-archives-an-event-mobile\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\journeys-administrator-cre-ca6fb-seats-and-archives-an-event-mobile\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journeys-administrator-cre-ca6fb-seats-and-archives-an-event-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\journeys-administrator-cre-ca6fb-seats-and-archives-an-event-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [mobile] › tests\e2e\journeys.spec.ts:152:1 › authentication errors, keyboard dialog dismissal and role guard work 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('button', { name: 'Book Build Together Summit', exact: true })
+    Expected: focused
+    Received: inactive
+    Timeout:  8000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('button', { name: 'Book Build Together Summit', exact: true }) with timeout 8000ms
+      - waiting for getByRole('button', { name: 'Book Build Together Summit', exact: true })
+        19 × locator resolved to <button class="button primary" aria-label="Book Build Together Summit">Book tickets</button>
+           - unexpected value "inactive"
+
+
+      182 |   await page.keyboard.press('Escape');
+      183 |   await expect(page.getByRole('dialog')).toHaveCount(0);
+    > 184 |   await expect(book).toBeFocused();
+          |                      ^
+      185 |   await page.goto('/admin');
+      186 |   await expect(
+      187 |     page.getByRole('heading', { name: 'This page is for event administrators.' }),
+        at C:\Users\Akash\Documents\Codex\2026-12-10\he\outputs\event-ticket-booking-system\tests\e2e\journeys.spec.ts:184:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\journeys-authentication-er-c315c-smissal-and-role-guard-work-mobile\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\journeys-authentication-er-c315c-smissal-and-role-guard-work-mobile\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journeys-authentication-er-c315c-smissal-and-role-guard-work-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\journeys-authentication-er-c315c-smissal-and-role-guard-work-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    [desktop] › tests\e2e\journeys.spec.ts:48:1 › customer registers, filters, books, reloads, cancels and logs out 
+    [desktop] › tests\e2e\journeys.spec.ts:152:1 › authentication errors, keyboard dialog dismissal and role guard work 
+    [mobile] › tests\e2e\journeys.spec.ts:48:1 › customer registers, filters, books, reloads, cancels and logs out 
+    [mobile] › tests\e2e\journeys.spec.ts:103:1 › administrator creates, edits, adds seats and archives an event 
+    [mobile] › tests\e2e\journeys.spec.ts:152:1 › authentication errors, keyboard dialog dismissal and role guard work 
+  1 passed (1.1m)
