@@ -1,5 +1,10 @@
 # Frontend implementation
 
+Final manual review exposed a Windows file-lock race in the database dependency's
+temporary directory deletion. Four focused test-first cases drove ordered,
+idempotent shutdown, path containment, persistent data protection and bounded
+native cleanup retries. Review shutdown then completed without the exception.
+
 Passage is a React SPA connected to the existing API. No mock data is used by the
 application. MSW is confined to tests; the review launcher seeds its own disposable
 PostgreSQL database. The existing persistent development database is never seeded.

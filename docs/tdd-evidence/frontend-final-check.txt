@@ -29,13 +29,13 @@ All matched files use Prettier code style!
       Coverage enabled with v8
 
 
- Test Files  15 passed (15)
-      Tests  168 passed (168)
-   Start at  17:39:38
-   Duration  48.18s (tests 66%, import 31%, transform 2%, worker 1%)
+ Test Files  16 passed (16)
+      Tests  172 passed (172)
+   Start at  17:48:22
+   Duration  55.24s (tests 68%, import 30%, worker 1%, transform 1%)
 
-    Isolate  15 workers spawned · ~227ms startup each (spawn + environment, per file)
-             at least ~3.18s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  16 workers spawned · ~262ms startup each (spawn + environment, per file)
+             at least ~3.93s faster with isolate: false — reuses workers across files instead of one per file
 
  % Coverage report from v8
 ----------------|---------|----------|---------|---------|-------------------
@@ -75,8 +75,8 @@ Lines        : 98.31% ( 291/296 )
 
  Test Files  5 passed (5)
       Tests  27 passed (27)
-   Start at  17:40:30
-   Duration  11.00s (environment 49%, tests 29%, setup 14%, import 6%, transform 2%, worker 1%)
+   Start at  17:49:20
+   Duration  13.65s (environment 48%, tests 30%, setup 13%, import 6%, transform 1%, worker 1%)
 
 
 > event-ticket-booking-system@0.1.0 build
@@ -99,4 +99,4 @@ dist/index.html                   0.62 kB │ gzip:   0.38 kB
 dist/assets/index-B9qcY0v1.css   27.75 kB │ gzip:   7.12 kB
 dist/assets/index-DU2XQz5-.js   331.90 kB │ gzip: 102.75 kB
 
-✓ built in 1.18s
+✓ built in 1.30s

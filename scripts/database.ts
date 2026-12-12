@@ -5,6 +5,7 @@ import { createServer } from 'node:net';
 import { relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runner } from 'node-pg-migrate';
+import { createDatabaseStopper } from './database-stop.js';
 
 export const repositoryRoot = fileURLToPath(new URL('../', import.meta.url));
 
@@ -50,7 +51,9 @@ export async function startLocalPostgres(test: boolean) {
     port,
     user: 'postgres',
     password,
-    persistent: !test,
+    // Own deletion so Windows file locks get bounded retries and shutdowns
+    // cannot race the library's automatic deletion in its process exit hook.
+    persistent: true,
     authMethod: 'scram-sha-256',
     createPostgresUser: false,
     initdbFlags: ['--locale=C', '--encoding=UTF8'],
@@ -58,6 +61,7 @@ export async function startLocalPostgres(test: boolean) {
     onLog: (message) => logs.push(String(message)),
     onError: (message) => logs.push(String(message)),
   });
+  const stop = createDatabaseStopper(postgres, localRoot, databaseDir, test);
   try {
     if (!existsSync(resolve(databaseDir, 'PG_VERSION'))) await postgres.initialise();
     await postgres.start();
@@ -74,10 +78,10 @@ export async function startLocalPostgres(test: boolean) {
     }
     return {
       url: `postgresql://postgres:${password}@127.0.0.1:${port}/${database}`,
-      stop: () => postgres.stop(),
+      stop,
     };
   } catch (error) {
-    await postgres.stop().catch(() => undefined);
+    await stop().catch(() => undefined);
     throw new Error(`Local PostgreSQL could not start: ${logs.slice(-12).join('\n')}`, {
       cause: error,
     });

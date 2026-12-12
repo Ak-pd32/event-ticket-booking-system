@@ -12,6 +12,8 @@ The frontend is implemented: authentication, combined event search, booking,
 history, cancellation and administrator event/inventory management. It has 27
 component/boundary tests and six real browser journeys across desktop and mobile.
 See the [screenshots](docs/screenshots/README.md) for the finished screens.
+Four additional tooling regressions protect temporary database cleanup; the API
+test runner now executes 172 cases in total.
 See [requirements](docs/requirements.md), [decisions](docs/decisions.md), and the
 [execution plan](docs/execution-plan.md).
 

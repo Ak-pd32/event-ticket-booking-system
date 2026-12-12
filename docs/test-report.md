@@ -7,7 +7,7 @@ are complete. Deployment and final assessment submission remain separate tasks.
 ## Frontend and integration gate
 
 `npm run check` passed after frontend integration: type checks for both workspaces,
-React hook/backend lint, formatting, all 168 API tests with unchanged measured
+React hook/backend lint, formatting, all 172 API/tooling tests with unchanged measured
 coverage, all 27 frontend tests, and production builds for both applications.
 The Vite bundle is approximately 332 kB JavaScript (103 kB gzip), excluding CSS.
 Canonical output: `tdd-evidence/frontend-final-check.txt`.
@@ -24,6 +24,14 @@ Canonical output: `tdd-evidence/f4-browser-green.txt`.
 | F2 discovery, booking, history, cancellation, exact money | 12 failed                            | 12 passed |
 | F3 administrator lifecycle                                | 5 failed, existing role guard passed | 6 passed  |
 | F4 browser integration                                    | 5 failed, desktop admin passed       | 6 passed  |
+
+Four additional cleanup tests failed first and then passed. Manual Ctrl+C
+shutdown exposed a transient Windows lock while the database library deleted
+temporary files. Tests cover ordered/idempotent shutdown, preserving persistent
+data, path containment and preserving files on stop failure. The launcher now
+owns deletion with bounded native file-lock retries; the dependency's automatic
+deletion is disabled. Manual review shutdown was repeated without the exception.
+The original 168 API cases and four new tooling cases total 172 tests.
 
 F4 found missing accessible text on mobile sign-out and absent dialog focus
 restoration. The red run also contained an ambiguous test locator, fixed by

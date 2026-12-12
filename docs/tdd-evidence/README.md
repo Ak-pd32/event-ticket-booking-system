@@ -1,5 +1,9 @@
 # Test evidence
 
+`f4-cleanup-red.txt` and `f4-cleanup-green.txt` record four failing then passing
+database cleanup cases, with eight existing unit checks staying green. They
+address the Windows file-lock failure observed during manual review shutdown.
+
 `backend-final-check.txt` is the canonical final local gate: type checking, lint,
 formatting, all 168 tests with measured coverage, and the production build.
 
