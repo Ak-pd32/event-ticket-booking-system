@@ -17,6 +17,33 @@ test runner now executes 172 cases in total.
 See [requirements](docs/requirements.md), [decisions](docs/decisions.md), and the
 [execution plan](docs/execution-plan.md).
 
+## Screenshots
+
+The [full gallery](docs/screenshots/README.md) includes desktop and mobile views
+of authentication, discovery, booking history and administration. These screenshots
+use the real API and a disposable PostgreSQL review database.
+
+<details>
+<summary>Event discovery (desktop)</summary>
+
+![Passage event discovery](docs/screenshots/desktop-events.png)
+
+</details>
+
+<details>
+<summary>Booking history (desktop)</summary>
+
+![Passage booking history](docs/screenshots/desktop-bookings.png)
+
+</details>
+
+<details>
+<summary>Event administration (mobile)</summary>
+
+![Passage mobile administration](docs/screenshots/mobile-admin.png)
+
+</details>
+
 ## Prerequisites and setup
 
 - Node.js 22.12 or newer and npm.
@@ -124,11 +151,32 @@ coverage percentage alone. Never commit environment secrets or database files.
 
 ## My AI Usage
 
-Tool: OpenAI Codex, accessed through this chat and the local development workspace.
-Codex helped interpret the supplied assessment, plan the API and test strategy,
-set up the repository, and write tests, application code and documentation.
+Tool: **OpenAI Codex**, accessed through the assessment's development chat and
+local workspace. AI assistance was extensive: requirements analysis, architecture,
+test strategy, scaffolding, test and application code, debugging, documentation,
+and Git operations. This includes both the Express/PostgreSQL backend and React SPA.
 Every AI-assisted commit includes an AI co-author trailer. Actual test commands
 and results are retained under `docs/tdd-evidence/` and in the final test report.
+
+### Workflow and reflection
+
+I supplied the assessment and directed a backend-first approach with TDD and clean
+code practices. Codex implemented feature-sized test-first increments, ran the
+checks and helped investigate failures. AI accelerated scaffolding, test authoring
+and frontend iteration. However, environment/authentication retries and large
+outputs initially consumed more time and usage than I expected. I asked for
+focused reads and tests, concise progress updates, and a change of approach when
+repeated attempts stopped producing progress.
+
+The useful part of the workflow was turning requirements into observable checks:
+seat conflicts, exact totals, cancellation ownership, rollback and browser flows.
+The limitation is that AI can generate both code and tests with the same mistaken
+assumption. Contract validation, actual PostgreSQL, independent expected values,
+coordinated concurrency tests, browser checks and requirement review provide
+additional evidence. AI output still needs review; I need to be able to explain
+and maintain the code rather than relying on the test count alone.
+
+### Verification and concrete examples
 
 AI-generated proposals are checked against the assessment and real execution.
 Passing generated tests alone is not treated as proof of completeness: HTTP,
@@ -154,13 +202,23 @@ Refactoring then moved admin guards next to their handlers while the permission
 tests stayed green. These concrete feedback loops helped improve the design and
 exposed defects that a happy-path demo would have missed.
 
-Original user-visible conversation records and export instructions belong in
-`prompts/`. This section will be updated as implementation progresses. It is not
-a substitute for the required full conversation history.
+The complete user-visible conversation copy through its recorded capture point is
+in [`prompts/openai-codex-complete-conversation.txt`](prompts/openai-codex-complete-conversation.txt).
+It includes the planning, implementation, debugging, preview and submission
+preparation messages, without summarizing or rewriting them. The native share
+request did not complete, so the assessment's complete-copy fallback is used.
+Only permitted credentials, personal information and local paths are redacted.
+Hidden system/developer instructions and private reasoning are not public chat
+messages and are excluded. Earlier interim captures remain for provenance.
+See [`prompts/README.md`](prompts/README.md) for capture scope and attachments.
 
 ## Submission
 
-Use either a public repository link or a Git bundle verified with
-`git bundle verify`. Final delivery also requires screenshots, complete local
-setup instructions, the test report and the original AI conversation history.
-Deployment is optional. No submission or deployment has happened.
+Submission repository: <https://github.com/Ak-pd32/event-ticket-booking-system>.
+The complete application is on `main`, preserving the test-first history.
+Setup instructions, screenshots, test results and AI records are included.
+The implementation CI result is linked in [the test report](docs/test-report.md).
+No public live deployment is provided; deployment is optional. The local preview
+is for local review. The Google Form must still be completed and submitted by
+the candidate, with their current resume. [Form answer drafts](docs/submission-form.md)
+are provided for review; they do not claim unverified professional experience.

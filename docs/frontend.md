@@ -65,6 +65,7 @@ regression, production builds and both viewport browser journeys form the final
 gate. Automated axe checks cover sampled screens/dialogs; they do not establish
 complete accessibility conformance or replace assistive-technology user testing.
 
-Deployment, a public repository or verified bundle, and the final complete
-conversation export remain submission tasks. The frontend itself uses the real
-backend and is complete independently of optional hosting.
+The complete application is included in the public repository's `main` branch.
+Screenshots, setup instructions, results and the recorded AI conversation copy
+are included. Optional hosting is not provided; the candidate must still review
+and submit the assessment form and resume.

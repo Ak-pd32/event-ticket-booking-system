@@ -137,8 +137,15 @@ This reporting failure must not hide the application check results.
 The workflow's live run is the authority for its remote result; local results are
 recorded above. The repository retains genuine test-first commits and AI trailers.
 
-## Remaining project delivery work
+## Submission package
 
-Refresh the complete original AI conversation history after all sessions finish;
-then prepare the
-public repository or verified Git bundle. Deployment remains optional.
+The public repository contains the full application on `main`, the test-first
+history, setup instructions, desktop/mobile screenshots and this report. The
+user-visible AI conversation is retained as a complete-copy fallback through its
+recorded capture point under `prompts/`; earlier interim captures are retained.
+
+[The implementation CI run](https://github.com/Ak-pd32/event-ticket-booking-system/actions/runs/48973480418)
+passed all required checks on commit `a32598c`. Subsequent submission preparation
+updates documentation and history records. Refer to the workflow for the latest
+revision's result. No public live deployment is provided. The candidate must
+review the AI reflection/form answers, upload their resume and submit the form.

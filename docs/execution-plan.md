@@ -8,7 +8,8 @@ use real PostgreSQL; concurrency tests use separate database connections.
 
 B0-B6 are complete for the backend. The final backend gate has 168 passing tests;
 the frontend now adds 27 behavior tests and six desktop/mobile browser journeys.
-Screenshots are captured; final submission remains pending. See `test-report.md`
+Screenshots and submission documentation are prepared; the candidate's form
+submission remains pending. See `test-report.md`
 for measured coverage and verification scope.
 
 | Stage | Work                                                               | Gate                                                             |
